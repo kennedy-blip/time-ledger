@@ -1,14 +1,21 @@
 {
   "format": "time-ledger-apk-hub",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T14:39:14.653Z",
+  "generatedAt": "2026-12-17T14:16:26.076Z",
   "bootstrapPackage": {
     "label": "Bootstrap Package — install the CI build for the native app",
     "notice": "Not an installable APK.",
     "filename": "time-ledger-bootstrap-package.zip",
-    "sha256": "2ef3f5e373421343b1106c6200e6b6272edf8cd42ff51eb3130e933d0f5a3aac",
-    "sizeBytes": 117761,
-    "sourceFiles": 64
+    "sha256": "1164947c1ba66c7a5149cf9ec02ed3af9db74649e253b0fe73cd4be679cb4586",
+    "sizeBytes": 142470,
+    "sourceFiles": 74
   },
-  "apk": null
+  "apk": {
+    "filename": "app-debug.apk",
+    "sha256": "d4efbbe128699c400610b571803b99d13bf237c69320fddad87364b5b0d309cb",
+    "sizeBytes": 6062384,
+    "signing": "debug",
+    "applicationId": "com.timeledger.app",
+    "verifiedBy": "scripts/verify-apk.sh"
+  }
 }

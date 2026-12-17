@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T15:38:16.015Z",
+  "generatedAt": "2026-12-17T15:43:25.083Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
     "executableLines": 27889,
     "executableBytes": 909764,
     "executableFiles": 105,
-    "nonExecutableLines": 6101,
-    "nonExecutableBytes": 274291,
-    "nonExecutableFiles": 76
+    "nonExecutableLines": 6117,
+    "nonExecutableBytes": 274784,
+    "nonExecutableFiles": 77
   },
   "plannedShare": {
     "svelte": 0.46,
@@ -410,10 +410,16 @@
       "bytes": 1169
     },
     {
+      "path": "public/apk-hub/app-debug.apk.meta.json",
+      "language": "other",
+      "lines": 9,
+      "bytes": 242
+    },
+    {
       "path": "public/apk-hub-manifest.json",
       "language": "other",
-      "lines": 15,
-      "bytes": 450
+      "lines": 22,
+      "bytes": 701
     },
     {
       "path": "public/icons/icon.svg",
