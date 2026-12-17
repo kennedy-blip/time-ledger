@@ -93,6 +93,7 @@
         bind:value={query}
         onkeydown={onKeydown}
         aria-label="Command query"
+        autofocus
       />
       <ul role="listbox">
         {#each filtered as cmd, i (cmd.id)}

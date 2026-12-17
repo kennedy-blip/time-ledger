@@ -6,6 +6,8 @@
  */
 
 const CACHE = 'time-ledger-shell-v1';
+// __PRECACHE_LIST__ is replaced at build time by scripts/prepare-sw.mjs with
+// the full list of hashed assets so the app works offline after first load.
 const SHELL = [
   '/',
   '/index.html',
@@ -40,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/v1/')) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { ignoreVary: true }).then((cached) => {
       const network = fetch(event.request)
         .then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {

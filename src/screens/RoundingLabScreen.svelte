@@ -6,6 +6,7 @@
    */
   import { onMount } from 'svelte';
   import { data, liveEntries, rateFor, byKind } from '$lib/stores/state.svelte.js';
+  import { plain } from '$lib/services/clone.js';
   import { formatDuration } from '$lib/time/duration.js';
   import { lineAmountMinor, formatFixedDecimal } from '$lib/money/money.js';
   import { dayIndex } from '$lib/time/bucketing.js';
@@ -34,7 +35,7 @@
       endSec: e.endUtcSec,
       localDay: dayIndex(e.startUtcSec, e.utcOffsetMinutes ?? 0)
     }));
-    worker.postMessage({ type: 'roundingMatrix', id: 1, payload: { entries } });
+    worker.postMessage({ type: 'roundingMatrix', id: 1, payload: { entries: plain(entries) } });
   }
 
   onMount(() => {

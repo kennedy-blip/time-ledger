@@ -18,6 +18,7 @@
     toast,
     saveSetting
   } from '$lib/stores/state.svelte.js';
+  import { plain } from '$lib/services/clone.js';
   import {
     dayIndex,
     dayOfWeek,
@@ -122,7 +123,7 @@
         searchResults = ev.data.result.results;
       }
     };
-    worker.postMessage({ type: 'search', id: 1, payload: { query, entries, directory: data.directory } });
+    worker.postMessage({ type: 'search', id: 1, payload: { query, entries: plain(entries), directory: plain(data.directory) } });
   }
 
   function onGridKeydown(e, dayOffset) {

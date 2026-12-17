@@ -6,7 +6,7 @@
    * APK Frame Preview modes — toggling preserves all state because nothing
    * remounts.
    */
-  import { spring } from 'svelte/motion';
+  import { Spring } from 'svelte/motion';
   import { ui, data, liveEntries, byKind, boot, startNewTimer, stopCurrentTimer, saveSetting, elapsed, toast, undoDelete } from '$lib/stores/state.svelte.js';
   import { formatDuration } from '$lib/time/duration.js';
   import TimerBar from './TimerBar.svelte';
@@ -25,7 +25,8 @@
   import ApkHubScreen from '$screens/ApkHubScreen.svelte';
 
   // Depth Push target: 1 when a drawer is open, 0 when closed.
-  const push = spring(0, { stiffness: 0.25, damping: 0.62 });
+  // Spring class (not the store) — its set() supports { instant: true }.
+  const push = new Spring(0, { stiffness: 0.25, damping: 0.62 });
   $effect(() => {
     const open = ui.drawer !== null ? 1 : 0;
     if (ui.reducedMotion || ui.motionIntensity === 0) {
@@ -37,7 +38,7 @@
   });
 
   const depthStyle = $derived(
-    `transform: scale(${1 - 0.06 * $push}); border-radius: ${28 * $push}px; filter: blur(${8 * $push}px);`
+    `transform: scale(${1 - 0.06 * push.current}); border-radius: ${28 * push.current}px; filter: blur(${8 * push.current}px);`
   );
 
   const live = $derived(liveEntries(data.entries));

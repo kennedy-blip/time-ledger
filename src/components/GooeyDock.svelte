@@ -4,7 +4,7 @@
    * real action. Magnification uses svelte/motion springs (snapped when the
    * user prefers reduced motion).
    */
-  import { spring } from 'svelte/motion';
+  import { Spring } from 'svelte/motion';
   import { ui, saveSetting } from '$lib/stores/state.svelte.js';
 
   const items = [
@@ -17,10 +17,10 @@
     { id: 'settings', label: 'Settings', icon: 'M12 15.5A3.5 3.5 0 1 0 12 8.5a3.5 3.5 0 0 0 0 7zM19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1' }
   ];
 
-  /** @type {Record<string, ReturnType<typeof spring<number>>>} */
+  /** @type {Record<string, Spring<number>>} */
   const scales = {};
   for (const item of items) {
-    scales[item.id ?? 'timer'] = spring(1, { stiffness: 0.35, damping: 0.55 });
+    scales[item.id ?? 'timer'] = new Spring(1, { stiffness: 0.35, damping: 0.55 });
   }
 
   function magnify(id, value) {
@@ -60,7 +60,7 @@
       {@const key = item.id ?? 'timer'}
       <button
         class:active={ui.drawer === item.id || (item.id === null && ui.drawer === null)}
-        style="transform: scale({$scales[key]})"
+        style="transform: scale({scales[key].current})"
         onpointerenter={() => magnify(item.id, 1.16)}
         onpointerleave={() => magnify(item.id, 1)}
         onfocus={() => magnify(item.id, 1.12)}

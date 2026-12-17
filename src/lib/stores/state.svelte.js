@@ -280,7 +280,7 @@ export async function createDraft(params) {
 export async function issueDraftInvoice(draftId) {
   const res = await issueDraft(draftId);
   await reload();
-  toast(`Invoice ${res.invoice.number} issued`, 'success');
+  // screen-level toast reports the number; no duplicate here
   return res;
 }
 

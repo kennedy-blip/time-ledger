@@ -10,6 +10,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { zipSync, unzipSync, strToU8 } from 'fflate';
 
+async function useProRole(page) {
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('radio', { name: /Pro/ }).check();
+  await page.getByRole('button', { name: 'Close drawer' }).click();
+}
+
 test.describe('visual shell', () => {
   test('themes switch and persist', async ({ page }) => {
     await page.goto('/');
@@ -38,9 +44,8 @@ test.describe('visual shell', () => {
   test('Depth Push applies real styling to the work surface while a drawer is open', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Timesheet' }).click();
-    const style = await page.locator('.work-surface').getAttribute('style');
-    expect(style).toMatch(/scale\(0\.9/);
-    expect(style).toMatch(/blur\(/);
+    await expect(page.locator('.work-surface')).toHaveAttribute('style', /scale\(0\.9/);
+    await expect(page.locator('.work-surface')).toHaveAttribute('style', /blur\(/);
     await page.keyboard.press('Escape');
     await expect(page.locator('.work-surface')).not.toHaveClass(/depth-pushed/);
   });
@@ -81,7 +86,13 @@ test.describe('safety properties', () => {
   test('offline reload works after the first load (service worker)', async ({ page, context }) => {
     await page.goto('/');
     await expect(page.getByText('starts empty')).toBeVisible();
-    await page.evaluate(() => navigator.serviceWorker.ready);
+    const swReady = await page.evaluate(() =>
+      Promise.race([
+        navigator.serviceWorker.ready.then(() => true),
+        new Promise((resolve) => setTimeout(() => resolve(false), 5000))
+      ])
+    );
+    expect(swReady).toBe(true); // offline support is a requirement, not optional
     await page.waitForTimeout(400);
     await context.setOffline(true);
     await page.reload();
@@ -130,13 +141,14 @@ test.describe('safety properties', () => {
     writeFileSync(zipPath, zip);
     await page.getByLabel('Restore ZIP').setInputFiles(zipPath);
     await page.getByRole('button', { name: 'Verify & preview' }).click();
-    await expect(page.getByText(/digest mismatch|hash chain is broken|missing file/)).toBeVisible();
+    await expect(page.getByText(/digest mismatch|hash chain is broken|missing file/).first()).toBeVisible();
   });
 });
 
 test.describe('labs', () => {
   test('Rounding Lab shows side-by-side results without modifying raw durations', async ({ page }) => {
     await page.goto('/');
+    await useProRole(page);
     // ensure at least one entry exists so aggregation rules are visible
     await page.getByRole('button', { name: 'Timesheet' }).click();
     await page.getByRole('button', { name: 'Add manual entry' }).click();
@@ -145,15 +157,18 @@ test.describe('labs', () => {
     await page.getByRole('button', { name: 'Add entry' }).click();
     await page.keyboard.press('Escape');
     await page.keyboard.press('Control+k');
-    await page.keyboard.type('Rounding');
+    await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
+    await page.getByLabel('Command query').fill('Rounding');
     await page.keyboard.press('Enter');
     await expect(page.getByText('Raw durations are never modified')).toBeVisible();
   });
 
   test('Overlap Auditor reports pairs deterministically and fixes require confirmation', async ({ page }) => {
     await page.goto('/');
+    await useProRole(page);
     await page.keyboard.press('Control+k');
-    await page.keyboard.type('Overlap');
+    await expect(page.getByRole('dialog', { name: 'Command palette' })).toBeVisible();
+    await page.getByLabel('Command query').fill('Overlap');
     await page.keyboard.press('Enter');
     await expect(page.getByText(/Half-open \[start, end\)/)).toBeVisible();
     await expect(page.getByRole('button', { name: 'Preview fix' })).toHaveCount(0);
@@ -206,10 +221,11 @@ test.describe('accessibility and control audits', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'reduce');
     await page.getByRole('button', { name: 'Timesheet' }).click();
-    const style = await page.locator('.work-surface').getAttribute('style');
-    // with reduced motion the spring snaps instantly to the full push state
-    expect(style).toContain('scale(0.94)');
+    // with reduced motion the spring snaps instantly to the full push state —
+    // if it were animating, scale(0.94) would not be reached within 250 ms
+    await expect(page.locator('.work-surface')).toHaveAttribute('style', /scale\(0\.94\)/, { timeout: 250 });
     await context.close();
   });
 });

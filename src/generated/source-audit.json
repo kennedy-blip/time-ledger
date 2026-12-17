@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T12:27:15.430Z",
+  "generatedAt": "2026-12-17T13:55:25.654Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 13856,
-    "executableBytes": 485804,
-    "executableFiles": 96,
-    "nonExecutableLines": 5665,
-    "nonExecutableBytes": 259354,
-    "nonExecutableFiles": 62
+    "executableLines": 14281,
+    "executableBytes": 775038,
+    "executableFiles": 105,
+    "nonExecutableLines": 6011,
+    "nonExecutableBytes": 269307,
+    "nonExecutableFiles": 76
   },
   "plannedShare": {
     "svelte": 0.46,
@@ -20,45 +20,45 @@
   "actual": {
     "svelte": {
       "files": 20,
-      "lines": 3506,
-      "bytes": 134134,
-      "lineShare": 0.253,
-      "byteShare": 0.2761
+      "lines": 3511,
+      "bytes": 134475,
+      "lineShare": 0.2459,
+      "byteShare": 0.1735
     },
     "javascript": {
-      "files": 54,
-      "lines": 7277,
-      "bytes": 251354,
-      "lineShare": 0.5252,
-      "byteShare": 0.5174
+      "files": 62,
+      "lines": 7693,
+      "bytes": 526459,
+      "lineShare": 0.5387,
+      "byteShare": 0.6793
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.128,
-      "byteShare": 0.1374
+      "lineShare": 0.1242,
+      "byteShare": 0.0861
     },
     "kotlin": {
       "files": 4,
       "lines": 364,
       "bytes": 13828,
-      "lineShare": 0.0263,
-      "byteShare": 0.0285
+      "lineShare": 0.0255,
+      "byteShare": 0.0178
     },
     "glsl": {
       "files": 2,
       "lines": 81,
       "bytes": 2090,
-      "lineShare": 0.0058,
-      "byteShare": 0.0043
+      "lineShare": 0.0057,
+      "byteShare": 0.0027
     },
     "css": {
-      "files": 1,
-      "lines": 855,
-      "bytes": 17637,
-      "lineShare": 0.0617,
-      "byteShare": 0.0363
+      "files": 2,
+      "lines": 859,
+      "bytes": 31425,
+      "lineShare": 0.0601,
+      "byteShare": 0.0405
     }
   },
   "typeScript": {
@@ -70,8 +70,8 @@
     {
       "path": ".github/workflows/build-and-bundle-apk.yml",
       "language": "other",
-      "lines": 92,
-      "bytes": 3058
+      "lines": 101,
+      "bytes": 3468
     },
     {
       "path": ".github/workflows/build-and-test.yml",
@@ -118,8 +118,14 @@
     {
       "path": "android/app/build.gradle",
       "language": "other",
-      "lines": 60,
-      "bytes": 2208
+      "lines": 61,
+      "bytes": 2287
+    },
+    {
+      "path": "android/app/capacitor.build.gradle",
+      "language": "other",
+      "lines": 20,
+      "bytes": 370
     },
     {
       "path": "android/app/proguard-rules.pro",
@@ -132,6 +138,84 @@
       "language": "other",
       "lines": 49,
       "bytes": 1897
+    },
+    {
+      "path": "android/app/src/main/assets/capacitor.config.json",
+      "language": "other",
+      "lines": 20,
+      "bytes": 334
+    },
+    {
+      "path": "android/app/src/main/assets/capacitor.plugins.json",
+      "language": "other",
+      "lines": 2,
+      "bytes": 3
+    },
+    {
+      "path": "android/app/src/main/assets/public/apk-hub-manifest.json",
+      "language": "other",
+      "lines": 15,
+      "bytes": 450
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/aggregation.worker-B1v-VeC9.js",
+      "language": "javascript",
+      "lines": 2,
+      "bytes": 4732
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/index-B1xrlfmg.css",
+      "language": "css",
+      "lines": 2,
+      "bytes": 13520
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/index-Bcd3gfoV.js",
+      "language": "javascript",
+      "lines": 212,
+      "bytes": 259559
+    },
+    {
+      "path": "android/app/src/main/assets/public/assets/search.worker-CxKf8mSC.js",
+      "language": "javascript",
+      "lines": 2,
+      "bytes": 2092
+    },
+    {
+      "path": "android/app/src/main/assets/public/cordova.js",
+      "language": "javascript",
+      "lines": 0,
+      "bytes": 0
+    },
+    {
+      "path": "android/app/src/main/assets/public/cordova_plugins.js",
+      "language": "javascript",
+      "lines": 0,
+      "bytes": 0
+    },
+    {
+      "path": "android/app/src/main/assets/public/icons/icon.svg",
+      "language": "other",
+      "lines": 14,
+      "bytes": 782
+    },
+    {
+      "path": "android/app/src/main/assets/public/index.html",
+      "language": "other",
+      "lines": 22,
+      "bytes": 834
+    },
+    {
+      "path": "android/app/src/main/assets/public/manifest.webmanifest",
+      "language": "other",
+      "lines": 18,
+      "bytes": 633
+    },
+    {
+      "path": "android/app/src/main/assets/public/sw.js",
+      "language": "javascript",
+      "lines": 57,
+      "bytes": 1617
     },
     {
       "path": "android/app/src/main/kotlin/com/timeledger/app/DocumentIOPlugin.kt",
@@ -200,6 +284,12 @@
       "bytes": 823
     },
     {
+      "path": "android/app/src/main/res/xml/config.xml",
+      "language": "other",
+      "lines": 6,
+      "bytes": 185
+    },
+    {
       "path": "android/app/src/main/res/xml/file_paths.xml",
       "language": "other",
       "lines": 7,
@@ -222,6 +312,42 @@
       "language": "other",
       "lines": 28,
       "bytes": 601
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/build.gradle",
+      "language": "other",
+      "lines": 59,
+      "bytes": 1661
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/cordova.variables.gradle",
+      "language": "other",
+      "lines": 7,
+      "bytes": 312
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/AndroidManifest.xml",
+      "language": "other",
+      "lines": 8,
+      "bytes": 210
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/java/.gitkeep",
+      "language": "other",
+      "lines": 0,
+      "bytes": 0
+    },
+    {
+      "path": "android/capacitor-cordova-android-plugins/src/main/res/.gitkeep",
+      "language": "other",
+      "lines": 2,
+      "bytes": 1
+    },
+    {
+      "path": "android/capacitor.settings.gradle",
+      "language": "other",
+      "lines": 4,
+      "bytes": 207
     },
     {
       "path": "android/gradle/wrapper/gradle-wrapper.properties",
@@ -274,14 +400,14 @@
     {
       "path": "package.json",
       "language": "other",
-      "lines": 48,
-      "bytes": 1663
+      "lines": 49,
+      "bytes": 1733
     },
     {
       "path": "playwright.config.js",
       "language": "javascript",
-      "lines": 26,
-      "bytes": 753
+      "lines": 33,
+      "bytes": 1169
     },
     {
       "path": "public/apk-hub-manifest.json",
@@ -304,8 +430,8 @@
     {
       "path": "public/sw.js",
       "language": "javascript",
-      "lines": 57,
-      "bytes": 1617
+      "lines": 59,
+      "bytes": 1794
     },
     {
       "path": "scripts/audit-source.mjs",
@@ -324,6 +450,12 @@
       "language": "javascript",
       "lines": 182,
       "bytes": 6397
+    },
+    {
+      "path": "scripts/prepare-sw.mjs",
+      "language": "javascript",
+      "lines": 43,
+      "bytes": 1718
     },
     {
       "path": "scripts/run-js-parity.mjs",
@@ -418,26 +550,26 @@
     {
       "path": "src/app.css",
       "language": "css",
-      "lines": 855,
-      "bytes": 17637
+      "lines": 857,
+      "bytes": 17905
     },
     {
       "path": "src/components/AppShell.svelte",
       "language": "svelte",
-      "lines": 223,
-      "bytes": 9814
+      "lines": 224,
+      "bytes": 9915
     },
     {
       "path": "src/components/CommandPalette.svelte",
       "language": "svelte",
-      "lines": 115,
-      "bytes": 3875
+      "lines": 116,
+      "bytes": 3893
     },
     {
       "path": "src/components/Drawer.svelte",
       "language": "svelte",
       "lines": 111,
-      "bytes": 2881
+      "bytes": 2906
     },
     {
       "path": "src/components/EntryEditor.svelte",
@@ -449,7 +581,7 @@
       "path": "src/components/GooeyDock.svelte",
       "language": "svelte",
       "lines": 80,
-      "bytes": 3469
+      "bytes": 3461
     },
     {
       "path": "src/components/TimerBar.svelte",
@@ -478,8 +610,8 @@
     {
       "path": "src/generated/source-audit.json",
       "language": "other",
-      "lines": 1020,
-      "bytes": 22387
+      "lines": 1158,
+      "bytes": 25799
     },
     {
       "path": "src/lib/backup/backup.js",
@@ -548,6 +680,12 @@
       "bytes": 4277
     },
     {
+      "path": "src/lib/services/clone.js",
+      "language": "javascript",
+      "lines": 17,
+      "bytes": 565
+    },
+    {
       "path": "src/lib/services/directory.js",
       "language": "javascript",
       "lines": 193,
@@ -580,8 +718,8 @@
     {
       "path": "src/lib/services/invoices.js",
       "language": "javascript",
-      "lines": 341,
-      "bytes": 11968
+      "lines": 349,
+      "bytes": 12338
     },
     {
       "path": "src/lib/services/nativeBridge.js",
@@ -617,7 +755,7 @@
       "path": "src/lib/stores/state.svelte.js",
       "language": "javascript",
       "lines": 356,
-      "bytes": 10549
+      "bytes": 10551
     },
     {
       "path": "src/lib/sync/backoff.js",
@@ -688,8 +826,8 @@
     {
       "path": "src/main.js",
       "language": "javascript",
-      "lines": 20,
-      "bytes": 585
+      "lines": 23,
+      "bytes": 651
     },
     {
       "path": "src/screens/AdminScreen.svelte",
@@ -706,8 +844,8 @@
     {
       "path": "src/screens/AuditScreen.svelte",
       "language": "svelte",
-      "lines": 165,
-      "bytes": 6270
+      "lines": 166,
+      "bytes": 6336
     },
     {
       "path": "src/screens/DirectoryScreen.svelte",
@@ -736,8 +874,8 @@
     {
       "path": "src/screens/RoundingLabScreen.svelte",
       "language": "svelte",
-      "lines": 141,
-      "bytes": 5130
+      "lines": 142,
+      "bytes": 5196
     },
     {
       "path": "src/screens/SettingsScreen.svelte",
@@ -754,8 +892,8 @@
     {
       "path": "src/screens/TimesheetScreen.svelte",
       "language": "svelte",
-      "lines": 357,
-      "bytes": 12931
+      "lines": 358,
+      "bytes": 13004
     },
     {
       "path": "svelte.config.js",
@@ -766,14 +904,14 @@
     {
       "path": "tests/e2e/core-flows.spec.js",
       "language": "javascript",
-      "lines": 175,
-      "bytes": 8056
+      "lines": 221,
+      "bytes": 10936
     },
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 216,
-      "bytes": 9671
+      "lines": 233,
+      "bytes": 10582
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",

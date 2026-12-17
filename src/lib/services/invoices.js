@@ -295,9 +295,17 @@ export function composeCreditNote(issuedInvoice, entries, rateCards, extraLines 
     fromDay: issuedInvoice.fromDay,
     toDay: issuedInvoice.toDay,
     grouping: issuedInvoice.grouping,
-    rounding: issuedInvoice.rounding,
+    // copy into plain objects: callers may pass Svelte $state proxies, and
+    // IndexedDB cannot structured-clone a Proxy
+    rounding: issuedInvoice.rounding
+      ? {
+          rule: issuedInvoice.rounding.rule,
+          unitMinutes: issuedInvoice.rounding.unitMinutes,
+          scope: issuedInvoice.rounding.scope
+        }
+      : { rule: 'none', unitMinutes: 1, scope: 'entry' },
     discountBps: issuedInvoice.discountBps,
-    taxBpsList: issuedInvoice.taxBpsList,
+    taxBpsList: Array.from(issuedInvoice.taxBpsList ?? []),
     entries: [],
     rateCards: [],
     manualLines: [

@@ -4,14 +4,14 @@
    * surface (scale 0.94, radius 28px, blur 8px) driven by svelte/motion
    * springs. Focus trap, Escape-to-close, touch swipe-to-close.
    */
-  import { spring } from 'svelte/motion';
+  import { Spring } from 'svelte/motion';
   import { tick } from 'svelte';
   import { ui } from '$lib/stores/state.svelte.js';
 
   let { title, wide = false, side = 'right', onclose, children } = $props();
 
   const target = 1;
-  const push = spring(0, { stiffness: 0.22, damping: 0.6 });
+  const push = new Spring(0, { stiffness: 0.22, damping: 0.6 });
 
   $effect(() => {
     if (ui.reducedMotion || ui.motionIntensity === 0) {
@@ -62,7 +62,7 @@
   $effect(() => {
     autofocus();
     // expose depth-push metrics for the motion tests
-    ui.depthPush = { scale: 0.94, radius: 28, blur: 8, value: $push };
+    ui.depthPush = { scale: 0.94, radius: 28, blur: 8, value: push.current };
     return () => {
       ui.depthPush = null;
     };
@@ -89,7 +89,7 @@
   onkeydown={onKeydown}
   ontouchstart={onTouchStart}
   ontouchend={onTouchEnd}
-  style="opacity: {Math.min(1, $push * 1.4)}; transform: translateX({(1 - $push) * (side === 'right' ? 40 : -40)}px);"
+  style="opacity: {Math.min(1, push.current * 1.4)}; transform: translateX({(1 - push.current) * (side === 'right' ? 40 : -40)}px);"
   tabindex="-1"
 >
   <div class="drawer-header">

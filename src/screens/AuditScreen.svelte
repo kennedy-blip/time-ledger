@@ -6,6 +6,7 @@
    */
   import { onMount } from 'svelte';
   import { data, liveEntries, computedAudit, applyAuditTrim, toast, reload } from '$lib/stores/state.svelte.js';
+  import { plain } from '$lib/services/clone.js';
   import { formatDuration } from '$lib/time/duration.js';
 
   let worker = $state(null);
@@ -34,7 +35,7 @@
         }
       };
       worker.addEventListener('message', handler);
-      worker.postMessage({ type, id, payload });
+      worker.postMessage({ type, id, payload: plain(payload) });
     });
   }
 

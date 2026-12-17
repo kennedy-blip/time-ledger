@@ -207,7 +207,7 @@ h3 {
 
 .chrome {
   position: relative;
-  z-index: 2;
+  z-index: 6; /* above drawers — the frame toggle and timer bar stay reachable */
   flex: 0 0 var(--chrome-top);
   height: var(--chrome-top);
   display: flex;
@@ -273,7 +273,9 @@ h3 {
 
 .drawer {
   position: absolute;
-  top: 1.6%;
+  /* start below the chrome bar so the timer bar and frame toggle stay
+     reachable while a drawer is open — the drawer header never hides */
+  top: calc(var(--chrome-top) + 0.8%);
   bottom: calc(var(--chrome-bottom) + 1.2%);
   right: 1.2%;
   width: min(680px, 94%);
@@ -818,7 +820,7 @@ table.data tr.selected td {
     right: 0.6%;
     left: 0.6%;
     width: auto;
-    top: 1%;
+    top: calc(var(--chrome-top) + 1%);
     bottom: calc(var(--chrome-bottom) + 1%);
     border-radius: 20px;
   }
