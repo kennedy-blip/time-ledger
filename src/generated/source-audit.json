@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T13:55:25.654Z",
+  "generatedAt": "2026-12-17T13:59:55.300Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 14281,
-    "executableBytes": 775038,
+    "executableLines": 27802,
+    "executableBytes": 904329,
     "executableFiles": 105,
-    "nonExecutableLines": 6011,
-    "nonExecutableBytes": 269307,
+    "nonExecutableLines": 6061,
+    "nonExecutableBytes": 271679,
     "nonExecutableFiles": 76
   },
   "plannedShare": {
@@ -22,43 +22,43 @@
       "files": 20,
       "lines": 3511,
       "bytes": 134475,
-      "lineShare": 0.2459,
-      "byteShare": 0.1735
+      "lineShare": 0.1263,
+      "byteShare": 0.1487
     },
     "javascript": {
       "files": 62,
-      "lines": 7693,
-      "bytes": 526459,
-      "lineShare": 0.5387,
-      "byteShare": 0.6793
+      "lines": 20428,
+      "bytes": 652956,
+      "lineShare": 0.7348,
+      "byteShare": 0.722
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.1242,
-      "byteShare": 0.0861
+      "lineShare": 0.0638,
+      "byteShare": 0.0738
     },
     "kotlin": {
       "files": 4,
       "lines": 364,
       "bytes": 13828,
-      "lineShare": 0.0255,
-      "byteShare": 0.0178
+      "lineShare": 0.0131,
+      "byteShare": 0.0153
     },
     "glsl": {
       "files": 2,
       "lines": 81,
       "bytes": 2090,
-      "lineShare": 0.0057,
-      "byteShare": 0.0027
+      "lineShare": 0.0029,
+      "byteShare": 0.0023
     },
     "css": {
       "files": 2,
-      "lines": 859,
-      "bytes": 31425,
-      "lineShare": 0.0601,
-      "byteShare": 0.0405
+      "lines": 1645,
+      "bytes": 34219,
+      "lineShare": 0.0592,
+      "byteShare": 0.0378
     }
   },
   "typeScript": {
@@ -70,8 +70,8 @@
     {
       "path": ".github/workflows/build-and-bundle-apk.yml",
       "language": "other",
-      "lines": 101,
-      "bytes": 3468
+      "lines": 151,
+      "bytes": 5813
     },
     {
       "path": ".github/workflows/build-and-test.yml",
@@ -143,7 +143,7 @@
       "path": "android/app/src/main/assets/capacitor.config.json",
       "language": "other",
       "lines": 20,
-      "bytes": 334
+      "bytes": 359
     },
     {
       "path": "android/app/src/main/assets/capacitor.plugins.json",
@@ -160,26 +160,26 @@
     {
       "path": "android/app/src/main/assets/public/assets/aggregation.worker-B1v-VeC9.js",
       "language": "javascript",
-      "lines": 2,
-      "bytes": 4732
+      "lines": 212,
+      "bytes": 7000
     },
     {
       "path": "android/app/src/main/assets/public/assets/index-B1xrlfmg.css",
       "language": "css",
-      "lines": 2,
-      "bytes": 13520
+      "lines": 788,
+      "bytes": 16314
     },
     {
       "path": "android/app/src/main/assets/public/assets/index-Bcd3gfoV.js",
       "language": "javascript",
-      "lines": 212,
-      "bytes": 259559
+      "lines": 12660,
+      "bytes": 382905
     },
     {
       "path": "android/app/src/main/assets/public/assets/search.worker-CxKf8mSC.js",
       "language": "javascript",
-      "lines": 2,
-      "bytes": 2092
+      "lines": 83,
+      "bytes": 2978
     },
     {
       "path": "android/app/src/main/assets/public/cordova.js",
@@ -203,7 +203,7 @@
       "path": "android/app/src/main/assets/public/index.html",
       "language": "other",
       "lines": 22,
-      "bytes": 834
+      "bytes": 836
     },
     {
       "path": "android/app/src/main/assets/public/manifest.webmanifest",
@@ -214,8 +214,8 @@
     {
       "path": "android/app/src/main/assets/public/sw.js",
       "language": "javascript",
-      "lines": 57,
-      "bytes": 1617
+      "lines": 52,
+      "bytes": 1607
     },
     {
       "path": "android/app/src/main/kotlin/com/timeledger/app/DocumentIOPlugin.kt",
@@ -454,8 +454,8 @@
     {
       "path": "scripts/prepare-sw.mjs",
       "language": "javascript",
-      "lines": 43,
-      "bytes": 1718
+      "lines": 46,
+      "bytes": 1727
     },
     {
       "path": "scripts/run-js-parity.mjs",
@@ -904,14 +904,14 @@
     {
       "path": "tests/e2e/core-flows.spec.js",
       "language": "javascript",
-      "lines": 221,
-      "bytes": 10936
+      "lines": 220,
+      "bytes": 10935
     },
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 233,
-      "bytes": 10582
+      "lines": 232,
+      "bytes": 10581
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",

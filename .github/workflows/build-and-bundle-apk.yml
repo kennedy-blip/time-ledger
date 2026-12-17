@@ -128,16 +128,18 @@ jobs:
           if gh release view v1.0.0 >/dev/null 2>&1; then
             echo "Release v1.0.0 already exists — leaving it untouched."
           else
-            gh release create v1.0.0 "$APK_PATH" \
-              --title "TIME-LEDGER v1.0.0 (com.timeledger.app)" \
-              --notes "CI-built Android APK for TIME-LEDGER.
+            cat > /tmp/release-notes.md <<'NOTES'
+          CI-built Android APK for TIME-LEDGER.
 
-- applicationId: com.timeledger.app, versionName 1.0.0 (versionCode 1)
-- Verified by scripts/verify-apk.sh (apksigner verify + aapt badging)
-- SHA-256 and size are recorded in public/apk-hub/ on this repository and
-  recomputable in the app's APK Hub screen ("Verify Checksum").
-- Debug-signed CI build: installable directly; the Bootstrap Package in the
-  repo is NOT an installable APK." 
+          - applicationId: com.timeledger.app, versionName 1.0.0 (versionCode 1)
+          - Verified by scripts/verify-apk.sh (apksigner verify + aapt badging)
+          - SHA-256 and size are recorded in public/apk-hub/ on this repository and recomputable in the app's APK Hub screen (Verify Checksum).
+          - Debug-signed CI build: installable directly; the Bootstrap Package in the repo is NOT an installable APK.
+          NOTES
+          sed -i 's/^          //' /tmp/release-notes.md
+          gh release create v1.0.0 "$APK_PATH" \
+            --title "TIME-LEDGER v1.0.0 (com.timeledger.app)" \
+            --notes-file /tmp/release-notes.md
           fi
 
       - name: Upload APK Hub package
