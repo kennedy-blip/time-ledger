@@ -864,3 +864,13 @@ table.data tr.selected td {
 body .hb-launcher {
   bottom: calc(var(--chrome-bottom) + 20px);
 }
+/* The feed notice is pinned top-right at 16px with a z-index above the whole
+   app, where it covers the frame toggle, the hero Start button and drawer
+   headers. The host page keeps it below the chrome and the drawers (z 3:
+   above the work surface, under .drawer z 4 and .chrome z 6) and drops it
+   into the free band below the hero row (controls end at y≈111), so it never
+   covers or intercepts app controls; it stays visible and dismissable. */
+body .hb-notice {
+  top: 130px;
+  z-index: 3;
+}

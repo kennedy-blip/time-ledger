@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T15:13:56.274Z",
+  "generatedAt": "2026-12-17T15:38:16.015Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 27865,
-    "executableBytes": 908281,
+    "executableLines": 27889,
+    "executableBytes": 909764,
     "executableFiles": 105,
     "nonExecutableLines": 6101,
-    "nonExecutableBytes": 274292,
+    "nonExecutableBytes": 274291,
     "nonExecutableFiles": 76
   },
   "plannedShare": {
@@ -22,22 +22,22 @@
       "files": 20,
       "lines": 3513,
       "bytes": 135030,
-      "lineShare": 0.1261,
-      "byteShare": 0.1487
+      "lineShare": 0.126,
+      "byteShare": 0.1484
     },
     "javascript": {
       "files": 62,
-      "lines": 20479,
-      "bytes": 655839,
-      "lineShare": 0.7349,
-      "byteShare": 0.7221
+      "lines": 20493,
+      "bytes": 656817,
+      "lineShare": 0.7348,
+      "byteShare": 0.722
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
       "lineShare": 0.0636,
-      "byteShare": 0.0735
+      "byteShare": 0.0734
     },
     "kotlin": {
       "files": 4,
@@ -55,10 +55,10 @@
     },
     "css": {
       "files": 2,
-      "lines": 1655,
-      "bytes": 34733,
-      "lineShare": 0.0594,
-      "byteShare": 0.0382
+      "lines": 1665,
+      "bytes": 35238,
+      "lineShare": 0.0597,
+      "byteShare": 0.0387
     }
   },
   "typeScript": {
@@ -550,8 +550,8 @@
     {
       "path": "src/app.css",
       "language": "css",
-      "lines": 867,
-      "bytes": 18419
+      "lines": 877,
+      "bytes": 18924
     },
     {
       "path": "src/components/AppShell.svelte",
@@ -611,7 +611,7 @@
       "path": "src/generated/source-audit.json",
       "language": "other",
       "lines": 1158,
-      "bytes": 25809
+      "bytes": 25808
     },
     {
       "path": "src/lib/backup/backup.js",
@@ -910,8 +910,8 @@
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 283,
-      "bytes": 13464
+      "lines": 297,
+      "bytes": 14442
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",
