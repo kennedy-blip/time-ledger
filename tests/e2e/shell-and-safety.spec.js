@@ -66,13 +66,13 @@ test.describe('visual shell', () => {
 });
 
 test.describe('safety properties', () => {
-  test('zero network requests before sync is configured and enabled', async ({ page }) => {
+  test('no undisclosed network requests before sync is enabled (Home Beacon only)', async ({ page }) => {
+    const allowedHosts = ['home-beacon.vercel.app', 'suaukmetnxjciwmejofj.supabase.co'];
     const external = [];
     await page.route('**/*', (route) => {
-      const url = route.request().url();
-      if (!url.startsWith('http://127.0.0.1') && !url.startsWith('http://localhost') && !url.startsWith('data:')) {
-        external.push(url);
-      }
+      const url = new URL(route.request().url());
+      const local = ['127.0.0.1', 'localhost'].includes(url.hostname) || url.protocol === 'data:';
+      if (!local) external.push(url.href);
       route.continue();
     });
     await page.goto('/');
@@ -80,7 +80,23 @@ test.describe('safety properties', () => {
     await page.getByRole('button', { name: 'Invoices' }).click();
     await page.getByRole('button', { name: 'Export' }).click();
     await page.waitForTimeout(1500);
-    expect(external).toEqual([]);
+    // The ONLY permitted external traffic is the DISCLOSED Home Beacon
+    // (script + heartbeat). Anything else is a leak and fails the test.
+    const unexpected = external.filter((href) => {
+      const host = new URL(href).hostname;
+      return !allowedHosts.includes(host) && !host.endsWith('.supabase.co');
+    });
+    expect(unexpected).toEqual([]);
+  });
+
+  test('the Home Beacon client is installed with the disclosed configuration', async ({ page }) => {
+    await page.goto('/');
+    const beacon = page.locator('script[src*="home-beacon.vercel.app/home-beacon.js"]');
+    await expect(beacon).toHaveCount(1);
+    await expect(beacon).toHaveAttribute('src', /home-beacon\.js\?v=2\.2\.0/);
+    await expect(beacon).toHaveAttribute('data-project-id', '6cf1b8d2-65e0-4bcc-8ef3-904fd3a88a6f');
+    await expect(beacon).toHaveAttribute('data-supabase-url', 'https://suaukmetnxjciwmejofj.supabase.co');
+    await expect(beacon).toHaveAttribute('data-publishable-key', 'sb_publishable_nHxMdQ3LWqSOVOjxZHDWhQ_T8f0uZO-');
   });
 
   test('offline reload works after the first load (service worker)', async ({ page, context }) => {

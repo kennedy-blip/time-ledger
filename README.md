@@ -1,8 +1,9 @@
 # Time Ledger
 
 **Offline-first time tracker, timesheet and invoice studio.** Runs entirely in your
-browser (Svelte 5 + Vite, zero telemetry), builds to Vercel as a PWA, and ships a
-Capacitor Android project (`com.timeledger.app`, v1.0.0) with a full Gradle wrapper.
+browser (Svelte 5 + Vite — your workspace data never leaves the device), builds to
+Vercel as a PWA, and ships a Capacitor Android project (`com.timeledger.app`, v1.0.0)
+with a full Gradle wrapper.
 
 > **Scope disclaimers — read these.** Time Ledger is a personal productivity tool.
 > It **does not provide tax advice** or legal advice, does not perform payroll,
@@ -44,10 +45,18 @@ Capacitor Android project (`com.timeledger.app`, v1.0.0) with a full Gradle wrap
   transition durations.
 - **Presentation roles** — Standard / Pro / Admin simplify or reveal screens without
   deleting any capability. Five assist presets open real drawers.
-- **Optional encrypted sync** — off by default. Zero network requests happen until you
+- **Optional encrypted sync** — off by default. Zero **sync** requests happen until you
   configure a relay and enable sync. Payloads are ECDH + PBKDF2 + AES-GCM envelopes;
   a single conflict feeds a two-replica merge lab. A **Synthetic Week** generator
   (`SIMULATOR ACTIVE`) exists for testing and saves only on explicit click.
+
+- **Home Beacon (disclosed heartbeat)** — the page loads one third-party script,
+  `home-beacon.js` from `home-beacon.vercel.app`, which reports page activity to the
+  operator's own Supabase project using a _publishable_ key. It never receives your
+  workspace data (entries, invoices, vault — all IndexedDB, all local). It is the
+  only network call the app makes before you enable sync, and it fails silently
+  offline. Listed in `THIRD_PARTY_NOTICES.md`; the Content-Security-Policy allows
+  exactly this one external script origin and nothing else.
 
 ## Architecture honesty
 

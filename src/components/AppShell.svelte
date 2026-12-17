@@ -160,8 +160,10 @@
         accounting-ledger integration, multi-currency exchange conversion, automatic background tracking,
         operating-system idle detection, two-way calendar sync, or app-generated PDF files. Invoices are
         printed or saved as PDF through the browser or system print dialog. Every feature is free — no
-        subscriptions, paywalls, required accounts or default cloud connections. The app works in airplane
-        mode after its first load.
+        subscriptions, paywalls or required accounts. Your workspace data never leaves the device unless
+        you enable sync or export: the only outbound report is the disclosed Home Beacon page-load
+        heartbeat to the operator's Supabase project. The app works in airplane mode after its first
+        load (the beacon heartbeat simply fails silently offline).
       </div>
 
       {#if live.length > 0}

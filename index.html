@@ -11,6 +11,20 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <!--
+      Home Beacon — DISCLOSED outbound heartbeat (operator's own client).
+      Loads remote code from home-beacon.vercel.app and reports page activity
+      to the operator's Supabase project (suaukmetnxjciwmejofj.supabase.co)
+      using a publishable key. It never receives workspace data: all entries,
+      invoices and vault records stay in IndexedDB. See THIRD_PARTY_NOTICES.md.
+    -->
+    <script
+      defer
+      src="https://home-beacon.vercel.app/home-beacon.js?v=2.2.0"
+      data-project-id="6cf1b8d2-65e0-4bcc-8ef3-904fd3a88a6f"
+      data-supabase-url="https://suaukmetnxjciwmejofj.supabase.co"
+      data-publishable-key="sb_publishable_nHxMdQ3LWqSOVOjxZHDWhQ_T8f0uZO-"
+    ></script>
     <title>TIME-LEDGER</title>
   </head>
   <body>

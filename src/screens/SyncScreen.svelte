@@ -176,7 +176,7 @@
       <strong>Invoices are device-local in version 1.0.0.</strong> Use one billing device, or export invoices as
       files to move them. The active timer, invoice numbering sequences, the invoice hash chain and the
       invoiceId link on entries never sync. Sync is optional and <strong>off by default</strong> — the app makes
-      zero network requests until you explicitly configure and enable it. No preset provider, URL, account or
+      zero sync network requests until you explicitly configure and enable it (the disclosed Home Beacon page-load heartbeat is separate and never carries workspace data). No preset provider, URL, account or
       token exists.
     </p>
     <div class="grid-2">
