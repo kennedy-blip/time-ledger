@@ -13,6 +13,14 @@
   import Underlay from '$components/Underlay.svelte';
   import CommandPalette from '$components/CommandPalette.svelte';
 
+  // Apply the theme to the document root so the [data-theme] custom-property
+  // blocks in app.css actually take effect (and persist across reloads).
+  $effect(() => {
+    document.documentElement.dataset.theme = ui.theme;
+    document.documentElement.dataset.motionIntensity = String(ui.motionIntensity);
+    document.documentElement.dataset.reducedMotion = ui.reducedMotion ? 'reduce' : 'no-preference';
+  });
+
   onMount(async () => {
     await boot();
     ui.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

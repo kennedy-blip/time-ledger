@@ -18,5 +18,9 @@ playwright-report/
 *.log
 .tmp/
 bootstrap-package.work/
-public/apk-hub/
-public/apk-hub-manifest.json
+# The APK Hub ships real artifacts from the deployed site: Bootstrap Package,
+# verified CI-built APK and the manifest are COMMITTED on purpose.
+!public/apk-hub/
+!public/apk-hub/*.apk
+!public/apk-hub/*.meta.json
+!public/apk-hub-manifest.json

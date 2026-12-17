@@ -7,14 +7,16 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:5173',
+    baseURL: 'http://127.0.0.1:4173',
     trace: 'retain-on-failure'
   },
+  // Run against the production build + preview server so the service worker,
+  // hashed assets and offline behaviour match the deployed site.
   webServer: {
-    command: 'npm run dev -- --port 5173',
-    url: 'http://127.0.0.1:5173',
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    url: 'http://127.0.0.1:4173',
     reuseExistingServer: true,
-    timeout: 120000
+    timeout: 180000
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },

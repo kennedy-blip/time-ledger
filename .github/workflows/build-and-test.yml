@@ -63,7 +63,7 @@ jobs:
       - name: Golden-vector parity — Python
         run: |
           python3 tools/parity_check.py
-          npm run parity:python
+          npm run parity:py
 
       - name: Golden-vector parity — JavaScript mirror
         run: npm run parity:js

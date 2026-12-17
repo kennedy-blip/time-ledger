@@ -21,8 +21,8 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:python": "python3 -m unittest discover -s tests/unit -p 'test_*.py' -v && cd services/sync-server && python3 -m unittest discover -s tests -p 'test_*.py'",
-    "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test",
+    "check": "npm run lint && npm run check:ts && npm run audit && npm run parity:py && npm run parity:js && npm run test",
     "lint": "prettier --check .",
     "format": "prettier --write .",
     "verify:apk": "bash scripts/verify-apk.sh"

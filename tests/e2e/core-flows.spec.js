@@ -13,7 +13,7 @@ test.describe('timer and entries', () => {
       page.getByPlaceholder('What are you working on? (start within 10 seconds — no sign-in)')
     ).toBeVisible();
     await page.getByPlaceholder('What are you working on? (start within 10 seconds — no sign-in)').fill('First task');
-    await page.getByRole('button', { name: /^Start/ }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByText('Timer running')).toBeVisible({ timeout: 3000 });
     expect(Date.now() - started).toBeLessThan(10000);
   });
@@ -29,7 +29,7 @@ test.describe('timer and entries', () => {
     await page
       .getByPlaceholder('What are you working on? (start within 10 seconds — no sign-in)')
       .fill('Persistent work');
-    await page.getByRole('button', { name: /^Start/ }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByText('Timer running')).toBeVisible();
     await page.reload();
     await expect(page.getByText('Timer running')).toBeVisible();
@@ -169,6 +169,6 @@ test.describe('exports and backups', () => {
       buffer: readFileSync(await file.path())
     });
     await page.getByRole('button', { name: 'Verify & preview' }).click();
-    await expect(page.getByText(/Digests verified/)).toBeVisible();
+    await expect(page.getByText(/Backup verified — digests and hash chain OK/)).toBeVisible();
   });
 });

@@ -273,7 +273,7 @@ export async function createDraft(params) {
     await txOps(tx, 'invoices').put(draft);
   });
   await reload();
-  toast('Draft created', 'success');
+  // screen-level toast covers this; the service layer stays silent
   return draft;
 }
 

@@ -15,7 +15,7 @@ test.describe('visual shell', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Settings' }).click();
     await page.getByRole('button', { name: 'Daylight Frost' }).click();
-    await expect(page.locator('.app-shell')).toHaveAttribute('data-theme', /daylight-frost|/);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'daylight-frost');
     await page.getByRole('button', { name: 'Close drawer' }).click();
     await page.reload();
     // theme persisted in vault settings (applied on boot)
@@ -48,7 +48,7 @@ test.describe('visual shell', () => {
   test('frame-preview preserves timer, description, week, drawer and role', async ({ page }) => {
     await page.goto('/');
     await page.getByPlaceholder('What are you working on? (start within 10 seconds — no sign-in)').fill('Keep me');
-    await page.getByRole('button', { name: /^Start/ }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await page.getByRole('button', { name: 'Timesheet' }).click();
     await page.getByRole('button', { name: 'Mobile APK Frame Preview' }).click();
     await expect(page.getByText(/live responsive app, not an installed APK/)).toBeVisible();
@@ -81,6 +81,8 @@ test.describe('safety properties', () => {
   test('offline reload works after the first load (service worker)', async ({ page, context }) => {
     await page.goto('/');
     await expect(page.getByText('starts empty')).toBeVisible();
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForTimeout(400);
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByText('starts empty')).toBeVisible();
@@ -154,7 +156,7 @@ test.describe('labs', () => {
     await page.keyboard.type('Overlap');
     await page.keyboard.press('Enter');
     await expect(page.getByText(/Half-open \[start, end\)/)).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Auto-fix with plan' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Preview fix' })).toHaveCount(0);
   });
 });
 

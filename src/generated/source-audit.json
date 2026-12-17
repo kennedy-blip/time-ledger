@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T04:40:02.163Z",
+  "generatedAt": "2026-12-17T12:27:15.430Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 13844,
-    "executableBytes": 485031,
+    "executableLines": 13856,
+    "executableBytes": 485804,
     "executableFiles": 96,
-    "nonExecutableLines": 5271,
-    "nonExecutableBytes": 249928,
-    "nonExecutableFiles": 61
+    "nonExecutableLines": 5665,
+    "nonExecutableBytes": 259354,
+    "nonExecutableFiles": 62
   },
   "plannedShare": {
     "svelte": 0.46,
@@ -20,24 +20,24 @@
   "actual": {
     "svelte": {
       "files": 20,
-      "lines": 3498,
-      "bytes": 133719,
-      "lineShare": 0.2527,
-      "byteShare": 0.2757
+      "lines": 3506,
+      "bytes": 134134,
+      "lineShare": 0.253,
+      "byteShare": 0.2761
     },
     "javascript": {
       "files": 54,
-      "lines": 7273,
-      "bytes": 250996,
-      "lineShare": 0.5254,
-      "byteShare": 0.5175
+      "lines": 7277,
+      "bytes": 251354,
+      "lineShare": 0.5252,
+      "byteShare": 0.5174
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.1281,
-      "byteShare": 0.1376
+      "lineShare": 0.128,
+      "byteShare": 0.1374
     },
     "kotlin": {
       "files": 4,
@@ -50,15 +50,15 @@
       "files": 2,
       "lines": 81,
       "bytes": 2090,
-      "lineShare": 0.0059,
+      "lineShare": 0.0058,
       "byteShare": 0.0043
     },
     "css": {
       "files": 1,
       "lines": 855,
       "bytes": 17637,
-      "lineShare": 0.0618,
-      "byteShare": 0.0364
+      "lineShare": 0.0617,
+      "byteShare": 0.0363
     }
   },
   "typeScript": {
@@ -70,20 +70,20 @@
     {
       "path": ".github/workflows/build-and-bundle-apk.yml",
       "language": "other",
-      "lines": 93,
-      "bytes": 3090
+      "lines": 92,
+      "bytes": 3058
     },
     {
       "path": ".github/workflows/build-and-test.yml",
       "language": "other",
       "lines": 103,
-      "bytes": 3981
+      "bytes": 3977
     },
     {
       "path": ".gitignore",
       "language": "other",
-      "lines": 23,
-      "bytes": 288
+      "lines": 27,
+      "bytes": 485
     },
     {
       "path": ".prettierignore",
@@ -274,14 +274,20 @@
     {
       "path": "package.json",
       "language": "other",
-      "lines": 46,
-      "bytes": 1373
+      "lines": 48,
+      "bytes": 1663
     },
     {
       "path": "playwright.config.js",
       "language": "javascript",
-      "lines": 24,
-      "bytes": 575
+      "lines": 26,
+      "bytes": 753
+    },
+    {
+      "path": "public/apk-hub-manifest.json",
+      "language": "other",
+      "lines": 15,
+      "bytes": 450
     },
     {
       "path": "public/icons/icon.svg",
@@ -328,8 +334,8 @@
     {
       "path": "scripts/verify-apk.sh",
       "language": "other",
-      "lines": 67,
-      "bytes": 2146
+      "lines": 81,
+      "bytes": 2496
     },
     {
       "path": "services/sync-server/README.md",
@@ -406,8 +412,8 @@
     {
       "path": "src/App.svelte",
       "language": "svelte",
-      "lines": 89,
-      "bytes": 3370
+      "lines": 97,
+      "bytes": 3785
     },
     {
       "path": "src/app.css",
@@ -472,8 +478,8 @@
     {
       "path": "src/generated/source-audit.json",
       "language": "other",
-      "lines": 660,
-      "bytes": 14212
+      "lines": 1020,
+      "bytes": 22387
     },
     {
       "path": "src/lib/backup/backup.js",
@@ -611,7 +617,7 @@
       "path": "src/lib/stores/state.svelte.js",
       "language": "javascript",
       "lines": 356,
-      "bytes": 10518
+      "bytes": 10549
     },
     {
       "path": "src/lib/sync/backoff.js",
@@ -761,13 +767,13 @@
       "path": "tests/e2e/core-flows.spec.js",
       "language": "javascript",
       "lines": 175,
-      "bytes": 8003
+      "bytes": 8056
     },
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 214,
-      "bytes": 9575
+      "lines": 216,
+      "bytes": 9671
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",

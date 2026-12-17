@@ -3,14 +3,23 @@
 # the application ID is com.timeledger.app. Rejects invalid APKs with a clear
 # reason. Emulator/device runs are SIMULATOR ACTIVE.
 #
-# Usage: bash scripts/verify-apk.sh path/to/app.apk [debug|release]
+# Usage: bash scripts/verify-apk.sh path/to/app.apk [debug|release] [--pr-only]
+#   --pr-only  verify and report only; do not copy into public/apk-hub/
 set -euo pipefail
 
-APK_PATH="${1:-}"
-SIGNING="${2:-debug}"
+APK_PATH=""
+SIGNING="debug"
+PR_ONLY=0
+for arg in "$@"; do
+  case "$arg" in
+    --pr-only) PR_ONLY=1 ;;
+    debug|release) SIGNING="$arg" ;;
+    *) APK_PATH="$arg" ;;
+  esac
+done
 
 if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
-  echo "verify-apk: FAIL — usage: bash scripts/verify-apk.sh path/to/app.apk [debug|release]" >&2
+  echo "verify-apk: FAIL — usage: bash scripts/verify-apk.sh path/to/app.apk [debug|release] [--pr-only]" >&2
   exit 2
 fi
 
@@ -44,8 +53,16 @@ fi
 
 SHA="$(sha256sum "$APK_PATH" | cut -d' ' -f1)"
 SIZE="$(wc -c < "$APK_PATH")"
-OUT_DIR="$(dirname "$APK_PATH")"
 NAME="$(basename "$APK_PATH")"
+
+echo "verify-apk: PASS — $NAME verified (application ID com.timeledger.app, $SIGNING build)"
+echo "verify-apk: SHA-256 $SHA"
+echo "verify-apk: size $SIZE bytes"
+
+if [ "$PR_ONLY" = "1" ]; then
+  echo "verify-apk: PR mode — skipping public/apk-hub/ publication"
+  exit 0
+fi
 
 cp "$APK_PATH" "public/apk-hub/$NAME" 2>/dev/null || {
   mkdir -p public/apk-hub
@@ -61,6 +78,3 @@ cat > "public/apk-hub/$NAME.meta.json" <<EOF
   "verifiedBy": "scripts/verify-apk.sh"
 }
 EOF
-
-echo "verify-apk: PASS — $NAME verified (application ID com.timeledger.app, $SIGNING build)"
-echo "verify-apk: SHA-256 $SHA"

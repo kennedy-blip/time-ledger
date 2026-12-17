@@ -57,19 +57,18 @@ jobs:
       - name: Capacitor sync
         run: npx cap sync android
 
-      - name: Assemble release APK (unsigned, unsigned-release variant)
+      - name: Assemble APKs (debug-signed installable + unsigned release)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-          ./gradlew assembleUnsignedRelease --no-daemon
+          ./gradlew assembleDebug assembleRelease --no-daemon
 
       - name: Verify APK (apksigner + aapt, applicationId must be com.timeledger.app)
         run: |
           ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
           export ANDROID_HOME
           APK_PATH=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
-          bash scripts/verify-apk.sh "$APK_PATH" --pr-only
+          bash scripts/verify-apk.sh "$APK_PATH" debug --pr-only
 
       - name: Publish APK artifact
         uses: actions/upload-artifact@v4
