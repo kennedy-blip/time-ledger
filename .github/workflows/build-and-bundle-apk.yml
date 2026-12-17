@@ -97,7 +97,7 @@ jobs:
       # SHA-256. Guarded so it happens once per version — later runs keep the
       # published artifact (no commit loop, no replaced checksums).
       - name: Publish verified APK to the APK Hub (real URL + SHA-256)
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           # Guard on COMMITTED state (the verify step already copied the APK

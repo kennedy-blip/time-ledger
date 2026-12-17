@@ -854,3 +854,13 @@ table.data tr.selected td {
     border-radius: 0;
   }
 }
+
+/* ------------------------------------------------------------- home beacon */
+/* The Home Beacon launcher (third-party widget) injects its own stylesheet at
+   runtime and defaults to bottom-right at 16px, where it covers dock buttons
+   on narrow screens. The host page lifts it above the dock so every app
+   control stays clickable. `body` raises specificity so this wins over the
+   widget's injected rules regardless of document order. */
+body .hb-launcher {
+  bottom: calc(var(--chrome-bottom) + 20px);
+}

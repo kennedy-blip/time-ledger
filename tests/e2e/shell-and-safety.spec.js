@@ -161,6 +161,41 @@ test.describe('safety properties', () => {
   });
 });
 
+test('the Home Beacon launcher never covers the mobile dock (host override)', async ({ page }) => {
+  await page.goto('/');
+  // The CSS below is what home-beacon.js v2.2.0 injects for its launcher
+  // button. The host page (src/app.css) must keep it clear of the dock so
+  // every dock button stays clickable on narrow screens.
+  const launcherPresent = await page.evaluate(() => {
+    if (document.querySelector('.hb-launcher')) return true;
+    const style = document.createElement('style');
+    style.textContent =
+      '.hb-launcher{position:fixed;z-index:2147483645;right:16px;bottom:16px;border:1px solid #dcd9fa;border-radius:999px;background:#fff;color:#45425e;padding:8px 12px;box-shadow:0 5px 22px #27223b24;font:12px system-ui;cursor:pointer}';
+    document.head.appendChild(style);
+    const launcher = document.createElement('button');
+    launcher.className = 'hb-launcher';
+    launcher.type = 'button';
+    launcher.textContent = 'Home Beacon';
+    document.body.appendChild(launcher);
+    return true;
+  });
+  expect(launcherPresent).toBe(true);
+  const overlaps = await page.evaluate(() => {
+    const l = document.querySelector('.hb-launcher').getBoundingClientRect();
+    const hits = [];
+    for (const button of document.querySelectorAll('.dock button')) {
+      const r = button.getBoundingClientRect();
+      const x = Math.max(0, Math.min(l.right, r.right) - Math.max(l.left, r.left));
+      const y = Math.max(0, Math.min(l.bottom, r.bottom) - Math.max(l.top, r.top));
+      if (x * y > 0) hits.push(button.getAttribute('aria-label'));
+    }
+    return hits;
+  });
+  expect(overlaps).toEqual([]);
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('heading', { name: 'Motion and appearance' })).toBeVisible();
+});
+
 test.describe('labs', () => {
   test('Rounding Lab shows side-by-side results without modifying raw durations', async ({ page }) => {
     await page.goto('/');

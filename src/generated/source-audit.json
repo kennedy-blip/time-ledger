@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T14:39:14.439Z",
+  "generatedAt": "2026-12-17T15:13:56.274Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 27820,
-    "executableBytes": 905979,
+    "executableLines": 27865,
+    "executableBytes": 908281,
     "executableFiles": 105,
     "nonExecutableLines": 6101,
-    "nonExecutableBytes": 274257,
+    "nonExecutableBytes": 274292,
     "nonExecutableFiles": 76
   },
   "plannedShare": {
@@ -22,29 +22,29 @@
       "files": 20,
       "lines": 3513,
       "bytes": 135030,
-      "lineShare": 0.1263,
-      "byteShare": 0.149
+      "lineShare": 0.1261,
+      "byteShare": 0.1487
     },
     "javascript": {
       "files": 62,
-      "lines": 20444,
-      "bytes": 654051,
+      "lines": 20479,
+      "bytes": 655839,
       "lineShare": 0.7349,
-      "byteShare": 0.7219
+      "byteShare": 0.7221
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.0637,
-      "byteShare": 0.0737
+      "lineShare": 0.0636,
+      "byteShare": 0.0735
     },
     "kotlin": {
       "files": 4,
       "lines": 364,
       "bytes": 13828,
       "lineShare": 0.0131,
-      "byteShare": 0.0153
+      "byteShare": 0.0152
     },
     "glsl": {
       "files": 2,
@@ -55,10 +55,10 @@
     },
     "css": {
       "files": 2,
-      "lines": 1645,
-      "bytes": 34219,
-      "lineShare": 0.0591,
-      "byteShare": 0.0378
+      "lines": 1655,
+      "bytes": 34733,
+      "lineShare": 0.0594,
+      "byteShare": 0.0382
     }
   },
   "typeScript": {
@@ -71,7 +71,7 @@
       "path": ".github/workflows/build-and-bundle-apk.yml",
       "language": "other",
       "lines": 155,
-      "bytes": 6051
+      "bytes": 6086
     },
     {
       "path": ".github/workflows/build-and-test.yml",
@@ -550,8 +550,8 @@
     {
       "path": "src/app.css",
       "language": "css",
-      "lines": 857,
-      "bytes": 17905
+      "lines": 867,
+      "bytes": 18419
     },
     {
       "path": "src/components/AppShell.svelte",
@@ -910,8 +910,8 @@
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 248,
-      "bytes": 11676
+      "lines": 283,
+      "bytes": 13464
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",
