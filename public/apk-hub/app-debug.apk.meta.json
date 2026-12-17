@@ -1,8 +1,0 @@
-{
-  "filename": "app-debug.apk",
-  "sha256": "952253cdfdaa773a5baf2073b803132cac58e7db8cffe74c6a541f20c650a5ed",
-  "sizeBytes": 6064081,
-  "signing": "debug",
-  "applicationId": "com.timeledger.app",
-  "verifiedBy": "scripts/verify-apk.sh"
-}
