@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+package-lock.json
+tools/fixtures
+src/generated
+*.min.js
+public/sw.js

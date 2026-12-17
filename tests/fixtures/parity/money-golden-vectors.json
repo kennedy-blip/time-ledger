@@ -1,0 +1,306 @@
+{
+  "domain": "money",
+  "description": "Minor-unit line amounts at every half-unit boundary, discount clamping, non-compounding taxes, symmetric rounding for credit notes, fixed-decimal strings for exponents 0, 2 and 3, and safe-range rejection. Integer-only arithmetic; JavaScript mirrors must use BigInt for products that can exceed 2^53-1.",
+  "vectors": [
+    {
+      "name": "line-hour-exact",
+      "kind": "line",
+      "seconds": 3600,
+      "rateMinorPerHour": 10000,
+      "expect": {
+        "amountMinor": 10000
+      }
+    },
+    {
+      "name": "line-half-up-1800-1",
+      "kind": "line",
+      "seconds": 1800,
+      "rateMinorPerHour": 1,
+      "expect": {
+        "amountMinor": 1
+      }
+    },
+    {
+      "name": "line-below-half-1799-1",
+      "kind": "line",
+      "seconds": 1799,
+      "rateMinorPerHour": 1,
+      "expect": {
+        "amountMinor": 0
+      }
+    },
+    {
+      "name": "line-half-up-1800-3",
+      "kind": "line",
+      "seconds": 1800,
+      "rateMinorPerHour": 3,
+      "expect": {
+        "amountMinor": 2
+      }
+    },
+    {
+      "name": "line-one-second",
+      "kind": "line",
+      "seconds": 1,
+      "rateMinorPerHour": 10000,
+      "expect": {
+        "amountMinor": 3
+      }
+    },
+    {
+      "name": "line-zero-seconds",
+      "kind": "line",
+      "seconds": 0,
+      "rateMinorPerHour": 10000,
+      "expect": {
+        "amountMinor": 0
+      }
+    },
+    {
+      "name": "line-24h-at-1000000",
+      "kind": "line",
+      "seconds": 86400,
+      "rateMinorPerHour": 1000000,
+      "expect": {
+        "amountMinor": 24000000
+      }
+    },
+    {
+      "name": "line-bigint-product",
+      "kind": "line",
+      "seconds": 17179869184,
+      "rateMinorPerHour": 1073741824,
+      "expect": {
+        "amountMinor": 5124095576030431
+      }
+    },
+    {
+      "name": "line-rejects-overflow",
+      "kind": "line",
+      "seconds": 1099511627776,
+      "rateMinorPerHour": 1073741824,
+      "expect": {
+        "error": "MoneyRangeError"
+      }
+    },
+    {
+      "name": "line-rejects-negative-seconds",
+      "kind": "line",
+      "seconds": -1,
+      "rateMinorPerHour": 100,
+      "expect": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "name": "line-rejects-negative-rate",
+      "kind": "line",
+      "seconds": 10,
+      "rateMinorPerHour": -1,
+      "expect": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "name": "bps-half-up-1-5000",
+      "kind": "bps",
+      "baseMinor": 1,
+      "bps": 5000,
+      "expect": {
+        "roundedMinor": 1
+      }
+    },
+    {
+      "name": "bps-half-up-3-5000",
+      "kind": "bps",
+      "baseMinor": 3,
+      "bps": 5000,
+      "expect": {
+        "roundedMinor": 2
+      }
+    },
+    {
+      "name": "bps-exact-10000-5000",
+      "kind": "bps",
+      "baseMinor": 10000,
+      "bps": 5000,
+      "expect": {
+        "roundedMinor": 5000
+      }
+    },
+    {
+      "name": "bps-symmetric-negative-3-5000",
+      "kind": "bps",
+      "baseMinor": -3,
+      "bps": 5000,
+      "expect": {
+        "roundedMinor": -2
+      }
+    },
+    {
+      "name": "bps-12345-1250",
+      "kind": "bps",
+      "baseMinor": 12345,
+      "bps": 1250,
+      "expect": {
+        "roundedMinor": 1543
+      }
+    },
+    {
+      "name": "bps-zero",
+      "kind": "bps",
+      "baseMinor": 7777,
+      "bps": 0,
+      "expect": {
+        "roundedMinor": 0
+      }
+    },
+    {
+      "name": "totals-two-taxes",
+      "kind": "totals",
+      "lineAmounts": [10000, 2500],
+      "discountBps": 1000,
+      "taxBpsList": [2000, 500],
+      "expect": {
+        "subtotalMinor": 12500,
+        "discountMinor": 1250,
+        "taxableBaseMinor": 11250,
+        "taxes": [
+          {
+            "bps": 2000,
+            "amountMinor": 2250
+          },
+          {
+            "bps": 500,
+            "amountMinor": 563
+          }
+        ],
+        "totalMinor": 14063
+      }
+    },
+    {
+      "name": "totals-discount-clamp",
+      "kind": "totals",
+      "lineAmounts": [1000],
+      "discountBps": 10000,
+      "taxBpsList": [],
+      "expect": {
+        "subtotalMinor": 1000,
+        "discountMinor": 1000,
+        "taxableBaseMinor": 0,
+        "taxes": [],
+        "totalMinor": 0
+      }
+    },
+    {
+      "name": "totals-credit-note-symmetric",
+      "kind": "totals",
+      "lineAmounts": [-5000],
+      "discountBps": 1000,
+      "taxBpsList": [2000],
+      "expect": {
+        "subtotalMinor": -5000,
+        "discountMinor": -500,
+        "taxableBaseMinor": -4500,
+        "taxes": [
+          {
+            "bps": 2000,
+            "amountMinor": -900
+          }
+        ],
+        "totalMinor": -5400
+      }
+    },
+    {
+      "name": "totals-mixed-credit-lines",
+      "kind": "totals",
+      "lineAmounts": [8000, -3000],
+      "discountBps": 0,
+      "taxBpsList": [1000],
+      "expect": {
+        "subtotalMinor": 5000,
+        "discountMinor": 0,
+        "taxableBaseMinor": 5000,
+        "taxes": [
+          {
+            "bps": 1000,
+            "amountMinor": 500
+          }
+        ],
+        "totalMinor": 5500
+      }
+    },
+    {
+      "name": "fixed-decimal-exp2",
+      "kind": "fixed",
+      "minor": 12345,
+      "exponent": 2,
+      "expect": {
+        "text": "123.45"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp2-negative-small",
+      "kind": "fixed",
+      "minor": -5,
+      "exponent": 2,
+      "expect": {
+        "text": "-0.05"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp0",
+      "kind": "fixed",
+      "minor": 7,
+      "exponent": 0,
+      "expect": {
+        "text": "7"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp0-negative",
+      "kind": "fixed",
+      "minor": -7,
+      "exponent": 0,
+      "expect": {
+        "text": "-7"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp3-pad",
+      "kind": "fixed",
+      "minor": 5,
+      "exponent": 3,
+      "expect": {
+        "text": "0.005"
+      }
+    },
+    {
+      "name": "fixed-decimal-zero",
+      "kind": "fixed",
+      "minor": 0,
+      "exponent": 2,
+      "expect": {
+        "text": "0.00"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp2-whole",
+      "kind": "fixed",
+      "minor": -100,
+      "exponent": 2,
+      "expect": {
+        "text": "-1.00"
+      }
+    },
+    {
+      "name": "fixed-decimal-exp0-zero",
+      "kind": "fixed",
+      "minor": 0,
+      "exponent": 0,
+      "expect": {
+        "text": "0"
+      }
+    }
+  ]
+}

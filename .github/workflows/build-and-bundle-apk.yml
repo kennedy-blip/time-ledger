@@ -1,0 +1,150 @@
+name: build-and-bundle-apk
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # GATE RUNS BEFORE ANY DEPENDENCY INSTALL (see build-and-test.yml).
+      - name: GATE — zero authored TypeScript (before dependency install)
+        run: |
+          set -euo pipefail
+          if find . -type f \( -name '*.ts' -o -name '*.tsx' -o -name '*.mts' -o -name '*.cts' -o -name '*.d.ts' \) \
+               -not -path './node_modules/*' -not -path './.git/*' | grep -q .; then
+            echo '::error::TypeScript source files found'; exit 1
+          fi
+          if find . -type f -name 'tsconfig*.json' -not -path './node_modules/*' -not -path './.git/*' | grep -q .; then
+            echo '::error::tsconfig.json found'; exit 1
+          fi
+          if grep -rn --include='*.svelte' --include='*.html' -E 'lang="ts"|lang='"'"'ts'"'"'' . --exclude-dir=node_modules --exclude-dir=.git | grep -q .; then
+            echo '::error::TypeScript language markers found'; exit 1
+          fi
+          echo "OK: 0.0% authored TypeScript."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Production web build + Bootstrap Package (Node only)
+        run: npm run build
+
+      - name: Golden-vector parity (both languages)
+        run: |
+          python3 tools/parity_check.py
+          npm run parity:js
+
+      - name: Capacitor sync
+        run: npx cap sync android
+
+      - name: Assemble APKs (debug-signed installable + unsigned release)
+        run: |
+          cd android
+          chmod +x gradlew
+          set +e
+          ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace > /tmp/gradle-build.log 2>&1
+          CODE=$?
+          set -e
+          tail -40 /tmp/gradle-build.log
+          if [ "$CODE" -ne 0 ]; then
+            # surface the log tail as an annotation so it is readable via the API
+            echo "::error::Gradle failed (exit $CODE). Log tail: $(tail -c 3000 /tmp/gradle-build.log | tr '\n' '~')"
+            exit "$CODE"
+          fi
+
+      - name: Verify APK (apksigner + aapt, applicationId must be com.timeledger.app)
+        run: |
+          ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          export ANDROID_HOME
+          APK_PATH=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            bash scripts/verify-apk.sh "$APK_PATH" debug --pr-only
+          else
+            bash scripts/verify-apk.sh "$APK_PATH" debug
+          fi
+
+      - name: Publish APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: time-ledger-apk
+          path: android/app/build/outputs/apk/**/*.apk
+
+      # Publishes the verified APK into the APK Hub (public/apk-hub/) and
+      # commits it so the deployed site serves a REAL artifact with its real
+      # SHA-256. Guarded so it happens once per version — later runs keep the
+      # published artifact (no commit loop, no replaced checksums).
+      - name: Publish verified APK to the APK Hub (real URL + SHA-256)
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          EXISTING=$(ls public/apk-hub/*.apk 2>/dev/null | head -1 || true)
+          if [ -n "$EXISTING" ]; then
+            echo "APK Hub already publishes $EXISTING — keeping the original artifact and checksum."
+            exit 0
+          fi
+          ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
+          export ANDROID_HOME
+          APK_PATH=$(ls android/app/build/outputs/apk/debug/*.apk | head -1)
+          bash scripts/verify-apk.sh "$APK_PATH" debug
+          npm run apk-hub
+          git config user.name "time-ledger-ci"
+          git config user.email "ci@time-ledger.local"
+          git add public/apk-hub public/apk-hub-manifest.json
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "APK Hub: publish CI-built APK (verified by scripts/verify-apk.sh, real SHA-256)"
+            git push
+          fi
+
+      - name: Create release tag v1.0.0 with the verified APK
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          APK_PATH=$(ls public/apk-hub/*.apk | head -1)
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release v1.0.0 already exists — leaving it untouched."
+          else
+            cat > /tmp/release-notes.md <<'NOTES'
+          CI-built Android APK for TIME-LEDGER.
+
+          - applicationId: com.timeledger.app, versionName 1.0.0 (versionCode 1)
+          - Verified by scripts/verify-apk.sh (apksigner verify + aapt badging)
+          - SHA-256 and size are recorded in public/apk-hub/ on this repository and recomputable in the app's APK Hub screen (Verify Checksum).
+          - Debug-signed CI build: installable directly; the Bootstrap Package in the repo is NOT an installable APK.
+          NOTES
+          sed -i 's/^          //' /tmp/release-notes.md
+          gh release create v1.0.0 "$APK_PATH" \
+            --title "TIME-LEDGER v1.0.0 (com.timeledger.app)" \
+            --notes-file /tmp/release-notes.md
+          fi
+
+      - name: Upload APK Hub package
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-hub
+          path: public/apk-hub*

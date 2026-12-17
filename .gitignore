@@ -1,0 +1,26 @@
+node_modules/
+dist/
+android/build/
+android/app/build/
+android/.gradle/
+android/local.properties
+android/.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+.DS_Store
+coverage/
+test-results/
+playwright-report/
+.vite/
+.svelte-kit/
+*.log
+.tmp/
+bootstrap-package.work/
+# The APK Hub ships real artifacts from the deployed site: Bootstrap Package,
+# verified CI-built APK and the manifest are COMMITTED on purpose.
+!public/apk-hub/
+!public/apk-hub/*.apk
+!public/apk-hub/*.meta.json
+!public/apk-hub-manifest.json

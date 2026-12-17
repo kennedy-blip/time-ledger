@@ -1,0 +1,14 @@
+{
+  "format": "time-ledger-apk-hub",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T13:55:25.869Z",
+  "bootstrapPackage": {
+    "label": "Bootstrap Package — install the CI build for the native app",
+    "notice": "Not an installable APK.",
+    "filename": "time-ledger-bootstrap-package.zip",
+    "sha256": "3a24f622dfd9e2ce13b16f6c2f65b13fc39c4f32c4e32487f268badf11a42cee",
+    "sizeBytes": 115808,
+    "sourceFiles": 64
+  },
+  "apk": null
+}

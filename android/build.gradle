@@ -1,0 +1,27 @@
+// Top-level build file for TIME-LEDGER (Android).
+// Native code is Kotlin only. The wrapper (gradlew + gradle-wrapper.jar) is
+// the real Gradle wrapper from the Capacitor Android template.
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.2'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24'
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

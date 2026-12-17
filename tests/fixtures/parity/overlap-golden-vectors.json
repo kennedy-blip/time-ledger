@@ -1,0 +1,142 @@
+{
+  "domain": "overlap",
+  "description": "Half-open [start, end) interval algebra: adjacency is not an overlap, nested and identical intervals are, invalid intervals are flagged never dropped, gaps obey the threshold, and pair ordering is deterministic by entry ID.",
+  "vectors": [
+    {
+      "name": "adjacent-no-overlap",
+      "entries": [
+        { "id": "a", "startSec": 0, "endSec": 10 },
+        { "id": "b", "startSec": 10, "endSec": 20 }
+      ],
+      "window": [0, 100],
+      "gapThresholdSec": 10,
+      "expect": { "overlaps": [], "invalid": [], "gaps": [[20, 100, 80]] }
+    },
+    {
+      "name": "nested-overlap",
+      "entries": [
+        { "id": "a", "startSec": 0, "endSec": 100 },
+        { "id": "b", "startSec": 20, "endSec": 30 }
+      ],
+      "window": [0, 100],
+      "gapThresholdSec": 10,
+      "expect": { "overlaps": [["a", "b"]], "invalid": [], "gaps": [] }
+    },
+    {
+      "name": "identical-intervals",
+      "entries": [
+        { "id": "a", "startSec": 5, "endSec": 10 },
+        { "id": "b", "startSec": 5, "endSec": 10 }
+      ],
+      "window": [0, 20],
+      "gapThresholdSec": 5,
+      "expect": {
+        "overlaps": [["a", "b"]],
+        "invalid": [],
+        "gaps": [
+          [0, 5, 5],
+          [10, 20, 10]
+        ]
+      }
+    },
+    {
+      "name": "pair-ordering-by-id",
+      "entries": [
+        { "id": "c", "startSec": 0, "endSec": 10 },
+        { "id": "a", "startSec": 0, "endSec": 10 },
+        { "id": "b", "startSec": 0, "endSec": 10 }
+      ],
+      "window": [0, 10],
+      "gapThresholdSec": 1,
+      "expect": {
+        "overlaps": [
+          ["a", "b"],
+          ["a", "c"],
+          ["b", "c"]
+        ],
+        "invalid": [],
+        "gaps": []
+      }
+    },
+    {
+      "name": "invalid-intervals-flagged",
+      "entries": [
+        { "id": "y", "startSec": 20, "endSec": 15 },
+        { "id": "x", "startSec": 10, "endSec": 10 },
+        { "id": "z", "startSec": 0, "endSec": 5 }
+      ],
+      "window": [0, 30],
+      "gapThresholdSec": 10,
+      "expect": {
+        "overlaps": [],
+        "invalid": [
+          ["x", 10, 10],
+          ["y", 20, 15]
+        ],
+        "gaps": [[5, 30, 25]]
+      }
+    },
+    {
+      "name": "gaps-basic-threshold-10",
+      "entries": [
+        { "id": "e1", "startSec": 10, "endSec": 20 },
+        { "id": "e2", "startSec": 30, "endSec": 50 }
+      ],
+      "window": [0, 100],
+      "gapThresholdSec": 10,
+      "expect": {
+        "overlaps": [],
+        "invalid": [],
+        "gaps": [
+          [0, 10, 10],
+          [20, 30, 10],
+          [50, 100, 50]
+        ]
+      }
+    },
+    {
+      "name": "gaps-threshold-filters-small",
+      "entries": [
+        { "id": "e1", "startSec": 10, "endSec": 20 },
+        { "id": "e2", "startSec": 30, "endSec": 50 }
+      ],
+      "window": [0, 100],
+      "gapThresholdSec": 11,
+      "expect": { "overlaps": [], "invalid": [], "gaps": [[50, 100, 50]] }
+    },
+    {
+      "name": "gaps-threshold-boundary-inclusive",
+      "entries": [{ "id": "e1", "startSec": 50, "endSec": 100 }],
+      "window": [0, 100],
+      "gapThresholdSec": 50,
+      "expect": { "overlaps": [], "invalid": [], "gaps": [[0, 50, 50]] }
+    },
+    {
+      "name": "gaps-merged-occupancy",
+      "entries": [
+        { "id": "e1", "startSec": 0, "endSec": 20 },
+        { "id": "e2", "startSec": 15, "endSec": 30 }
+      ],
+      "window": [0, 40],
+      "gapThresholdSec": 5,
+      "expect": { "overlaps": [["e1", "e2"]], "invalid": [], "gaps": [[30, 40, 10]] }
+    },
+    {
+      "name": "gaps-window-clamps-entries",
+      "entries": [
+        { "id": "a", "startSec": -50, "endSec": 5 },
+        { "id": "b", "startSec": 15, "endSec": 25 }
+      ],
+      "window": [0, 20],
+      "gapThresholdSec": 5,
+      "expect": { "overlaps": [], "invalid": [], "gaps": [[5, 15, 10]] }
+    },
+    {
+      "name": "empty-window",
+      "entries": [],
+      "window": [10, 10],
+      "gapThresholdSec": 1,
+      "expect": { "overlaps": [], "invalid": [], "gaps": [] }
+    }
+  ]
+}

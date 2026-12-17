@@ -1,0 +1,179 @@
+{
+  "domain": "duration",
+  "description": "Duration, local-day bucketing, midnight splits, week starts, day-of-week at epoch boundaries. Both Python and JavaScript mirrors must reproduce every expect exactly.",
+  "vectors": [
+    {
+      "name": "simple-hour-epoch",
+      "startUtcSec": 0,
+      "endUtcSec": 3600,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 3600,
+        "segments": [{ "startSec": 0, "endSec": 3600, "dayIndex": 0 }],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-01"]
+      }
+    },
+    {
+      "name": "negative-offset-day-shift",
+      "startUtcSec": 0,
+      "endUtcSec": 60,
+      "offsetMinutes": -60,
+      "weekStart": 0,
+      "expect": {
+        "durationSec": 60,
+        "segments": [{ "startSec": 0, "endSec": 60, "dayIndex": -1 }],
+        "startDayIndex": -1,
+        "startDayOfWeek": 3,
+        "weekStartDay": -4,
+        "weekStartDate": "1969-12-28",
+        "segmentDates": ["1969-12-31"]
+      }
+    },
+    {
+      "name": "midnight-split-utc",
+      "startUtcSec": 82800,
+      "endUtcSec": 90000,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 7200,
+        "segments": [
+          { "startSec": 82800, "endSec": 86400, "dayIndex": 0 },
+          { "startSec": 86400, "endSec": 90000, "dayIndex": 1 }
+        ],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-01", "1970-01-02"]
+      }
+    },
+    {
+      "name": "midnight-split-with-offset",
+      "startUtcSec": 77400,
+      "endUtcSec": 81000,
+      "offsetMinutes": 120,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 3600,
+        "segments": [
+          { "startSec": 77400, "endSec": 79200, "dayIndex": 0 },
+          { "startSec": 79200, "endSec": 81000, "dayIndex": 1 }
+        ],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-01", "1970-01-02"]
+      }
+    },
+    {
+      "name": "epoch-sunday-boundary-week-start-sunday",
+      "startUtcSec": 259200,
+      "endUtcSec": 262800,
+      "offsetMinutes": 0,
+      "weekStart": 0,
+      "expect": {
+        "durationSec": 3600,
+        "segments": [{ "startSec": 259200, "endSec": 262800, "dayIndex": 3 }],
+        "startDayIndex": 3,
+        "startDayOfWeek": 0,
+        "weekStartDay": 3,
+        "weekStartDate": "1970-01-04",
+        "segmentDates": ["1970-01-04"]
+      }
+    },
+    {
+      "name": "epoch-sunday-boundary-week-start-monday",
+      "startUtcSec": 259200,
+      "endUtcSec": 262800,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 3600,
+        "segments": [{ "startSec": 259200, "endSec": 262800, "dayIndex": 3 }],
+        "startDayIndex": 3,
+        "startDayOfWeek": 0,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-04"]
+      }
+    },
+    {
+      "name": "over-24h-span",
+      "startUtcSec": 0,
+      "endUtcSec": 90000,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 90000,
+        "segments": [
+          { "startSec": 0, "endSec": 86400, "dayIndex": 0 },
+          { "startSec": 86400, "endSec": 90000, "dayIndex": 1 }
+        ],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-01", "1970-01-02"]
+      }
+    },
+    {
+      "name": "half-hour-offset-negative",
+      "startUtcSec": 0,
+      "endUtcSec": 60,
+      "offsetMinutes": -330,
+      "weekStart": 0,
+      "expect": {
+        "durationSec": 60,
+        "segments": [{ "startSec": 0, "endSec": 60, "dayIndex": -1 }],
+        "startDayIndex": -1,
+        "startDayOfWeek": 3,
+        "weekStartDay": -4,
+        "weekStartDate": "1969-12-28",
+        "segmentDates": ["1969-12-31"]
+      }
+    },
+    {
+      "name": "three-day-span",
+      "startUtcSec": 86300,
+      "endUtcSec": 172900,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 86600,
+        "segments": [
+          { "startSec": 86300, "endSec": 86400, "dayIndex": 0 },
+          { "startSec": 86400, "endSec": 172800, "dayIndex": 1 },
+          { "startSec": 172800, "endSec": 172900, "dayIndex": 2 }
+        ],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": ["1970-01-01", "1970-01-02", "1970-01-03"]
+      }
+    },
+    {
+      "name": "invalid-interval-no-segments",
+      "startUtcSec": 100,
+      "endUtcSec": 100,
+      "offsetMinutes": 0,
+      "weekStart": 1,
+      "expect": {
+        "durationSec": 0,
+        "segments": [],
+        "startDayIndex": 0,
+        "startDayOfWeek": 4,
+        "weekStartDay": -3,
+        "weekStartDate": "1969-12-29",
+        "segmentDates": []
+      }
+    }
+  ]
+}

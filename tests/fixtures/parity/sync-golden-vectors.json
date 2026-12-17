@@ -1,0 +1,144 @@
+{
+  "domain": "sync",
+  "description": "Relay envelope validation, size and batch limits, deduplication, integer cursor ordering, limit/cursor normalization, and exact Python-JavaScript agreement. Payload expansion marker: {\"$repeat\": \"A\", \"count\": N} expands to a string of N copies; {\"$repeat\": {...}, \"count\": N} expands to an array of N copies.",
+  "vectors": [
+    {
+      "name": "batch-valid",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": [
+          {
+            "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+            "payload": "opaque-1",
+            "kdfVersion": 1,
+            "createdAtMs": 1000
+          },
+          {
+            "operationId": "1a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+            "payload": "opaque-2",
+            "kdfVersion": 1,
+            "createdAtMs": 2000
+          }
+        ]
+      },
+      "expect": { "valid": true, "error": null, "operationCount": 2 }
+    },
+    {
+      "name": "batch-bad-workspace",
+      "kind": "batch",
+      "workspaceId": "NOT-A-UUID",
+      "body": { "operations": [] },
+      "expect": { "valid": false, "error": "workspaceId must match ^[a-f0-9-]{36}$", "operationCount": 0 }
+    },
+    {
+      "name": "batch-missing-operations",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": { "ops": [] },
+      "expect": { "valid": false, "error": "body must contain an operations array", "operationCount": 0 }
+    },
+    {
+      "name": "op-uppercase-uuid-rejected",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": [
+          { "operationId": "0A1B2C3D-4E5F-6071-8293-A4B5C6D7E8F9", "payload": "x", "kdfVersion": 1, "createdAtMs": 0 }
+        ]
+      },
+      "expect": { "valid": false, "error": "operationId must be a lowercase UUID", "operationCount": 0 }
+    },
+    {
+      "name": "op-bad-kdf-version",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": [
+          { "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": "x", "kdfVersion": 0, "createdAtMs": 0 }
+        ]
+      },
+      "expect": { "valid": false, "error": "kdfVersion must be an integer >= 1", "operationCount": 0 }
+    },
+    {
+      "name": "op-payload-not-string",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": [
+          { "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": 42, "kdfVersion": 1, "createdAtMs": 0 }
+        ]
+      },
+      "expect": { "valid": false, "error": "payload must be a string", "operationCount": 0 }
+    },
+    {
+      "name": "op-oversize-payload",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": [
+          {
+            "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+            "payload": { "$repeat": "A", "count": 270000 },
+            "kdfVersion": 1,
+            "createdAtMs": 0
+          }
+        ]
+      },
+      "expect": { "valid": false, "error": "operation exceeds 262144 bytes", "operationCount": 0 }
+    },
+    {
+      "name": "batch-over-500",
+      "kind": "batch",
+      "workspaceId": "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0",
+      "body": {
+        "operations": {
+          "$repeat": {
+            "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+            "payload": "x",
+            "kdfVersion": 1,
+            "createdAtMs": 0
+          },
+          "count": 501
+        }
+      },
+      "expect": { "valid": false, "error": "batch exceeds 500 operations", "operationCount": 0 }
+    },
+    {
+      "name": "limit-normalization",
+      "kind": "limits",
+      "cases": [
+        { "input": null, "expectLimit": 100, "expectCursor": 0 },
+        { "input": 5, "expectLimit": 5, "expectCursor": 5 },
+        { "input": "42", "expectLimit": 42, "expectCursor": 42 },
+        { "input": 600, "expectLimit": 500, "expectCursor": 600 },
+        { "input": 0, "expectLimit": 100, "expectCursor": 0 },
+        { "input": -5, "expectLimit": 100, "expectCursor": 0 },
+        { "input": "abc", "expectLimit": 100, "expectCursor": 0 },
+        { "input": 3.5, "expectLimit": 100, "expectCursor": 0 },
+        { "input": "", "expectLimit": 100, "expectCursor": 0 },
+        { "input": "7", "expectLimit": 7, "expectCursor": 7 }
+      ]
+    },
+    {
+      "name": "store-dedup-and-pagination",
+      "kind": "store",
+      "append": [
+        { "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": "p1", "kdfVersion": 1, "createdAtMs": 1 },
+        { "operationId": "1a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": "p2", "kdfVersion": 1, "createdAtMs": 2 },
+        { "operationId": "0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": "p1", "kdfVersion": 1, "createdAtMs": 1 },
+        { "operationId": "2a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9", "payload": "p3", "kdfVersion": 1, "createdAtMs": 3 }
+      ],
+      "pages": [
+        { "after": 0, "limit": 2, "expect": { "sequences": [1, 2], "nextCursor": 2, "hasMore": true } },
+        { "after": 2, "limit": 2, "expect": { "sequences": [3], "nextCursor": 3, "hasMore": false } },
+        { "after": 3, "limit": 100, "expect": { "sequences": [], "nextCursor": 3, "hasMore": false } },
+        { "after": 0, "limit": 500, "expect": { "sequences": [1, 2, 3], "nextCursor": 3, "hasMore": false } }
+      ],
+      "expect": {
+        "statuses": ["stored", "stored", "duplicate", "stored"],
+        "count": 3
+      }
+    }
+  ]
+}

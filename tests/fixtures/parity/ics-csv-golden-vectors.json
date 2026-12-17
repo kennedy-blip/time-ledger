@@ -1,0 +1,199 @@
+{
+  "domain": "icsCsv",
+  "description": "RFC 5545 escaping and 75-octet folding without splitting UTF-8 characters; RFC 4180 CSV quoting, embedded newlines, injection-prefix protection and malformed-row reporting.",
+  "vectors": [
+    {
+      "name": "ics-escape-text",
+      "kind": "ics-escape",
+      "input": "a,b;c\\d\ne\r\nf",
+      "expect": {
+        "text": "a\\,b\\;c\\\\d\\ne\\n\\nf"
+      }
+    },
+    {
+      "name": "ics-fold-long-ascii",
+      "kind": "ics-fold",
+      "input": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXYYYYY",
+      "expect": {
+        "lines": ["XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", " XXYYYYY"]
+      }
+    },
+    {
+      "name": "ics-fold-utf8-no-split",
+      "kind": "ics-fold",
+      "input": "éééééééééééééééééééééééééééééééééééééééééééééééééé",
+      "expect": {
+        "lines": ["ééééééééééééééééééééééééééééééééééééé", " ééééééééééééé"]
+      }
+    },
+    {
+      "name": "ics-format-utc",
+      "kind": "ics-utc",
+      "input": 0,
+      "expect": {
+        "text": "19700101T000000Z"
+      }
+    },
+    {
+      "name": "ics-format-utc-nonzero",
+      "kind": "ics-utc",
+      "input": 1700000000,
+      "expect": {
+        "text": "20231114T221320Z"
+      }
+    },
+    {
+      "name": "ics-build-single-event",
+      "kind": "ics-build",
+      "events": [
+        {
+          "id": "e-1",
+          "startSec": 0,
+          "endSec": 3600,
+          "description": "Design, review; final",
+          "dtstampSec": 0
+        }
+      ],
+      "expect": {
+        "text": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//TIME-LEDGER//EN\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:e-1@time-ledger.local\r\nDTSTAMP:19700101T000000Z\r\nDTSTART:19700101T000000Z\r\nDTEND:19700101T010000Z\r\nSUMMARY:Design\\, review\\; final\r\nDESCRIPTION:Design\\, review\\; final\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+      }
+    },
+    {
+      "name": "csv-injection-formula",
+      "kind": "csv-cell",
+      "input": "=SUM(A1)",
+      "expect": {
+        "text": "'=SUM(A1)"
+      }
+    },
+    {
+      "name": "csv-injection-plus",
+      "kind": "csv-cell",
+      "input": "+cmd",
+      "expect": {
+        "text": "'+cmd"
+      }
+    },
+    {
+      "name": "csv-injection-minus-negative-number",
+      "kind": "csv-cell",
+      "input": "-5",
+      "expect": {
+        "text": "'-5"
+      }
+    },
+    {
+      "name": "csv-injection-at",
+      "kind": "csv-cell",
+      "input": "@SUM(A1)",
+      "expect": {
+        "text": "'@SUM(A1)"
+      }
+    },
+    {
+      "name": "csv-injection-tab",
+      "kind": "csv-cell",
+      "input": "\tcmd",
+      "expect": {
+        "text": "'\tcmd"
+      }
+    },
+    {
+      "name": "csv-injection-cr",
+      "kind": "csv-cell",
+      "input": "\r=cmd",
+      "expect": {
+        "text": "\"'\r=cmd\""
+      }
+    },
+    {
+      "name": "csv-quoting-comma",
+      "kind": "csv-cell",
+      "input": "a,b",
+      "expect": {
+        "text": "\"a,b\""
+      }
+    },
+    {
+      "name": "csv-quoting-quotes",
+      "kind": "csv-cell",
+      "input": "he said \"hi\"",
+      "expect": {
+        "text": "\"he said \"\"hi\"\"\""
+      }
+    },
+    {
+      "name": "csv-quoting-newline",
+      "kind": "csv-cell",
+      "input": "line1\nline2",
+      "expect": {
+        "text": "\"line1\nline2\""
+      }
+    },
+    {
+      "name": "csv-plain-cell",
+      "kind": "csv-cell",
+      "input": "plain text",
+      "expect": {
+        "text": "plain text"
+      }
+    },
+    {
+      "name": "csv-write-with-header",
+      "kind": "csv-write",
+      "header": ["start", "description", "amount"],
+      "rows": [["2024-01-01", "=hack", "a,b"]],
+      "expect": {
+        "text": "start,description,amount\r\n2024-01-01,'=hack,\"a,b\"\r\n"
+      }
+    },
+    {
+      "name": "csv-parse-quoted-newline",
+      "kind": "csv-parse",
+      "input": "a,\"b\nc\",d\r\ne,f,g\r\n",
+      "expect": {
+        "rows": [
+          ["a", "b\nc", "d"],
+          ["e", "f", "g"]
+        ],
+        "errors": []
+      }
+    },
+    {
+      "name": "csv-parse-doubled-quotes",
+      "kind": "csv-parse",
+      "input": "\"he said \"\"hi\"\"\",x\r\n",
+      "expect": {
+        "rows": [["he said \"hi\"", "x"]],
+        "errors": []
+      }
+    },
+    {
+      "name": "csv-parse-malformed-unterminated",
+      "kind": "csv-parse",
+      "input": "a,\"unclosed\r\n",
+      "expect": {
+        "rows": [["a", "unclosed\r\n"]],
+        "errors": [
+          {
+            "row": 1,
+            "column": 2,
+            "message": "unterminated quoted field"
+          }
+        ]
+      }
+    },
+    {
+      "name": "csv-parse-lf-only",
+      "kind": "csv-parse",
+      "input": "a,b\nc,d\n",
+      "expect": {
+        "rows": [
+          ["a", "b"],
+          ["c", "d"]
+        ],
+        "errors": []
+      }
+    }
+  ]
+}
