@@ -100,7 +100,9 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
-          EXISTING=$(ls public/apk-hub/*.apk 2>/dev/null | head -1 || true)
+          # Guard on COMMITTED state (the verify step already copied the APK
+          # into the working tree) so each version publishes exactly once.
+          EXISTING=$(git ls-tree --name-only HEAD public/apk-hub/ | grep '\.apk$' | head -1 || true)
           if [ -n "$EXISTING" ]; then
             echo "APK Hub already publishes $EXISTING — keeping the original artifact and checksum."
             exit 0
@@ -122,6 +124,8 @@ jobs:
 
       - name: Create release tag v1.0.0 with the verified APK
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           APK_PATH=$(ls public/apk-hub/*.apk | head -1)
