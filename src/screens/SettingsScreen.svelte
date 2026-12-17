@@ -158,7 +158,7 @@
       <span class="mono">client: project: tag: billable:yes from: to: invoiced: text:</span>.
       <strong>Shortcuts:</strong> <span class="kbd">Ctrl/Cmd+K</span> command palette,
       <span class="kbd">Esc</span> close drawers. <strong>Roles and presets</strong> are presentation only.
-      The app works in airplane mode after its first load. IndexedDB data is stored by the browser or app
+      The app works in airplane mode after its first load (the disclosed Home Beacon heartbeat fails silently offline). IndexedDB data is stored by the browser or app
       profile and is not encrypted at rest by the app. The app cannot verify the true time and relies on the
       device clock (see Clock Sanity in Admin).
     </p>

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T13:59:55.300Z",
+  "generatedAt": "2026-12-17T15:43:25.083Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 27802,
-    "executableBytes": 904329,
+    "executableLines": 27889,
+    "executableBytes": 909764,
     "executableFiles": 105,
-    "nonExecutableLines": 6061,
-    "nonExecutableBytes": 271679,
-    "nonExecutableFiles": 76
+    "nonExecutableLines": 6117,
+    "nonExecutableBytes": 274784,
+    "nonExecutableFiles": 77
   },
   "plannedShare": {
     "svelte": 0.46,
@@ -20,15 +20,15 @@
   "actual": {
     "svelte": {
       "files": 20,
-      "lines": 3511,
-      "bytes": 134475,
-      "lineShare": 0.1263,
-      "byteShare": 0.1487
+      "lines": 3513,
+      "bytes": 135030,
+      "lineShare": 0.126,
+      "byteShare": 0.1484
     },
     "javascript": {
       "files": 62,
-      "lines": 20428,
-      "bytes": 652956,
+      "lines": 20493,
+      "bytes": 656817,
       "lineShare": 0.7348,
       "byteShare": 0.722
     },
@@ -36,15 +36,15 @@
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.0638,
-      "byteShare": 0.0738
+      "lineShare": 0.0636,
+      "byteShare": 0.0734
     },
     "kotlin": {
       "files": 4,
       "lines": 364,
       "bytes": 13828,
       "lineShare": 0.0131,
-      "byteShare": 0.0153
+      "byteShare": 0.0152
     },
     "glsl": {
       "files": 2,
@@ -55,10 +55,10 @@
     },
     "css": {
       "files": 2,
-      "lines": 1645,
-      "bytes": 34219,
-      "lineShare": 0.0592,
-      "byteShare": 0.0378
+      "lines": 1665,
+      "bytes": 35238,
+      "lineShare": 0.0597,
+      "byteShare": 0.0387
     }
   },
   "typeScript": {
@@ -70,8 +70,8 @@
     {
       "path": ".github/workflows/build-and-bundle-apk.yml",
       "language": "other",
-      "lines": 151,
-      "bytes": 5813
+      "lines": 155,
+      "bytes": 6086
     },
     {
       "path": ".github/workflows/build-and-test.yml",
@@ -100,14 +100,14 @@
     {
       "path": "README.md",
       "language": "other",
-      "lines": 123,
-      "bytes": 7053
+      "lines": 132,
+      "bytes": 7645
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "language": "other",
-      "lines": 60,
-      "bytes": 3592
+      "lines": 73,
+      "bytes": 4585
     },
     {
       "path": "android/app/.gitignore",
@@ -388,8 +388,8 @@
     {
       "path": "index.html",
       "language": "other",
-      "lines": 21,
-      "bytes": 735
+      "lines": 35,
+      "bytes": 1449
     },
     {
       "path": "jsconfig.json",
@@ -410,10 +410,16 @@
       "bytes": 1169
     },
     {
+      "path": "public/apk-hub/app-debug.apk.meta.json",
+      "language": "other",
+      "lines": 9,
+      "bytes": 242
+    },
+    {
       "path": "public/apk-hub-manifest.json",
       "language": "other",
-      "lines": 15,
-      "bytes": 450
+      "lines": 22,
+      "bytes": 701
     },
     {
       "path": "public/icons/icon.svg",
@@ -550,14 +556,14 @@
     {
       "path": "src/app.css",
       "language": "css",
-      "lines": 857,
-      "bytes": 17905
+      "lines": 877,
+      "bytes": 18924
     },
     {
       "path": "src/components/AppShell.svelte",
       "language": "svelte",
-      "lines": 224,
-      "bytes": 9915
+      "lines": 226,
+      "bytes": 10145
     },
     {
       "path": "src/components/CommandPalette.svelte",
@@ -611,7 +617,7 @@
       "path": "src/generated/source-audit.json",
       "language": "other",
       "lines": 1158,
-      "bytes": 25799
+      "bytes": 25808
     },
     {
       "path": "src/lib/backup/backup.js",
@@ -833,7 +839,7 @@
       "path": "src/screens/AdminScreen.svelte",
       "language": "svelte",
       "lines": 298,
-      "bytes": 11729
+      "bytes": 11895
     },
     {
       "path": "src/screens/ApkHubScreen.svelte",
@@ -881,13 +887,13 @@
       "path": "src/screens/SettingsScreen.svelte",
       "language": "svelte",
       "lines": 172,
-      "bytes": 7550
+      "bytes": 7611
     },
     {
       "path": "src/screens/SyncScreen.svelte",
       "language": "svelte",
       "lines": 269,
-      "bytes": 10443
+      "bytes": 10541
     },
     {
       "path": "src/screens/TimesheetScreen.svelte",
@@ -910,8 +916,8 @@
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
       "language": "javascript",
-      "lines": 232,
-      "bytes": 10581
+      "lines": 297,
+      "bytes": 14442
     },
     {
       "path": "tests/fixtures/parity/duration-golden-vectors.json",
@@ -1139,7 +1145,7 @@
       "path": "vercel.json",
       "language": "other",
       "lines": 29,
-      "bytes": 1145
+      "bytes": 1176
     },
     {
       "path": "vite.config.js",

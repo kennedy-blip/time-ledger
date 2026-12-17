@@ -141,7 +141,7 @@
     clockMonitor.reset();
     ui.diagnostics = [];
     diagCounters = { reloads: 0, errors: 0 };
-    toast('Local diagnostics cleared (no remote telemetry exists)', 'info');
+    toast('Local diagnostics cleared (never uploaded — only the disclosed Home Beacon reports page loads)', 'info');
   }
 </script>
 
@@ -200,7 +200,7 @@
       timesheet aggregation: local measurement (aggregation worker) · invoice computation: local measurement ·
       last reload: {ui.lastTimings.reloadMs ?? '—'} ms
     </p>
-    <p class="tiny muted">Labelled as local session measurements — no remote telemetry exists.</p>
+    <p class="tiny muted">Labelled as local session measurements — never uploaded. The only outbound report is the disclosed Home Beacon page-load heartbeat, which never carries these diagnostics or any workspace data.</p>
     <div class="row">
       <button onclick={clearDiagnostics}>Clear diagnostic counters</button>
     </div>

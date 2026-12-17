@@ -53,7 +53,20 @@ The sync relay (`services/sync-server`) uses only the Python 3.12 standard libra
 Version 2 applies to the interpreter and standard library; this repository's own code
 is original.
 
+## Home Beacon (loaded at page load)
+
+| Component         | Source                                   | Use                                                                       |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| home-beacon.js    | https://home-beacon.vercel.app (v2.2.0)  | Page-load/activity heartbeat to the operator's Supabase project           |
+| Supabase (target) | https://suaukmetnxjciwmejofj.supabase.co | Receives the heartbeat rows (publishable API key shipped in `index.html`) |
+
+This is the operator's own client and database. It receives page activity only —
+never workspace data (entries, invoices, vault records stay in IndexedDB). The
+deployed Content-Security-Policy permits exactly one external script origin
+(`https://home-beacon.vercel.app`); everything else is same-origin.
+
 ## No other third-party assets
 
 All icons are inline SVG drawn for this project. All illustrations are CSS/inline SVG.
-No remote fonts, no CDN assets, no analytics SDKs.
+No remote fonts, no CDN-hosted UI libraries. Beyond the Home Beacon above, there are
+no analytics SDKs and no other external scripts.

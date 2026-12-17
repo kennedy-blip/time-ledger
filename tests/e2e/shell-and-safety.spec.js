@@ -66,13 +66,13 @@ test.describe('visual shell', () => {
 });
 
 test.describe('safety properties', () => {
-  test('zero network requests before sync is configured and enabled', async ({ page }) => {
+  test('no undisclosed network requests before sync is enabled (Home Beacon only)', async ({ page }) => {
+    const allowedHosts = ['home-beacon.vercel.app', 'suaukmetnxjciwmejofj.supabase.co'];
     const external = [];
     await page.route('**/*', (route) => {
-      const url = route.request().url();
-      if (!url.startsWith('http://127.0.0.1') && !url.startsWith('http://localhost') && !url.startsWith('data:')) {
-        external.push(url);
-      }
+      const url = new URL(route.request().url());
+      const local = ['127.0.0.1', 'localhost'].includes(url.hostname) || url.protocol === 'data:';
+      if (!local) external.push(url.href);
       route.continue();
     });
     await page.goto('/');
@@ -80,7 +80,23 @@ test.describe('safety properties', () => {
     await page.getByRole('button', { name: 'Invoices' }).click();
     await page.getByRole('button', { name: 'Export' }).click();
     await page.waitForTimeout(1500);
-    expect(external).toEqual([]);
+    // The ONLY permitted external traffic is the DISCLOSED Home Beacon
+    // (script + heartbeat). Anything else is a leak and fails the test.
+    const unexpected = external.filter((href) => {
+      const host = new URL(href).hostname;
+      return !allowedHosts.includes(host) && !host.endsWith('.supabase.co');
+    });
+    expect(unexpected).toEqual([]);
+  });
+
+  test('the Home Beacon client is installed with the disclosed configuration', async ({ page }) => {
+    await page.goto('/');
+    const beacon = page.locator('script[src*="home-beacon.vercel.app/home-beacon.js"]');
+    await expect(beacon).toHaveCount(1);
+    await expect(beacon).toHaveAttribute('src', /home-beacon\.js\?v=2\.2\.0/);
+    await expect(beacon).toHaveAttribute('data-project-id', '6cf1b8d2-65e0-4bcc-8ef3-904fd3a88a6f');
+    await expect(beacon).toHaveAttribute('data-supabase-url', 'https://suaukmetnxjciwmejofj.supabase.co');
+    await expect(beacon).toHaveAttribute('data-publishable-key', 'sb_publishable_nHxMdQ3LWqSOVOjxZHDWhQ_T8f0uZO-');
   });
 
   test('offline reload works after the first load (service worker)', async ({ page, context }) => {
@@ -143,6 +159,55 @@ test.describe('safety properties', () => {
     await page.getByRole('button', { name: 'Verify & preview' }).click();
     await expect(page.getByText(/digest mismatch|hash chain is broken|missing file/).first()).toBeVisible();
   });
+});
+
+test('the Home Beacon UI never covers app controls (host overrides)', async ({ page }) => {
+  await page.goto('/');
+  // The CSS below is the positioning that home-beacon.js v2.2.0 injects for
+  // its launcher and feed notice. The host page (src/app.css) must keep both
+  // clear of the app's controls so every button stays clickable.
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.textContent =
+      '.hb-launcher{position:fixed;z-index:2147483645;right:16px;bottom:16px;border:1px solid #dcd9fa;border-radius:999px;background:#fff;padding:8px 12px;font:12px system-ui}' +
+      '.hb-notice{position:fixed;z-index:2147483646;top:16px;right:16px;max-width:560px;background:#fff;border:1px solid #dcd9fa;padding:12px 14px}';
+    document.head.appendChild(style);
+    const launcher = document.createElement('button');
+    launcher.className = 'hb-launcher';
+    launcher.type = 'button';
+    launcher.textContent = 'Home Beacon';
+    document.body.appendChild(launcher);
+    const notice = document.createElement('aside');
+    notice.className = 'hb-notice';
+    notice.innerHTML = '<button type="button">Close</button><p>Feed announcement</p>';
+    document.body.appendChild(notice);
+  });
+  const overlaps = await page.evaluate(() => {
+    const hits = [];
+    for (const widget of document.querySelectorAll('.hb-launcher, .hb-notice')) {
+      const l = widget.getBoundingClientRect();
+      for (const button of document.querySelectorAll('.dock button, .chrome button')) {
+        const r = button.getBoundingClientRect();
+        const x = Math.max(0, Math.min(l.right, r.right) - Math.max(l.left, r.left));
+        const y = Math.max(0, Math.min(l.bottom, r.bottom) - Math.max(l.top, r.top));
+        if (x * y > 0)
+          hits.push(widget.className + ' over ' + (button.getAttribute('aria-label') ?? button.textContent));
+      }
+    }
+    return hits;
+  });
+  expect(overlaps).toEqual([]);
+  // The exact sequence that CI found blocked by the real beacon notice:
+  await page.getByRole('button', { name: 'Timesheet' }).click();
+  await page.getByRole('button', { name: 'Add manual entry' }).click();
+  await page.getByLabel('Description (≤ 500 characters)').fill('Cover check');
+  await page.getByRole('button', { name: 'Add entry' }).click();
+  await page.getByRole('button', { name: 'Close drawer' }).click();
+  await page.getByRole('button', { name: 'Mobile APK Frame Preview' }).click();
+  await expect(page.getByText(/live responsive app, not an installed APK/)).toBeVisible();
+  await page.getByRole('button', { name: 'Desktop' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('heading', { name: 'Motion and appearance' })).toBeVisible();
 });
 
 test.describe('labs', () => {

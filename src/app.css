@@ -854,3 +854,23 @@ table.data tr.selected td {
     border-radius: 0;
   }
 }
+
+/* ------------------------------------------------------------- home beacon */
+/* The Home Beacon launcher (third-party widget) injects its own stylesheet at
+   runtime and defaults to bottom-right at 16px, where it covers dock buttons
+   on narrow screens. The host page lifts it above the dock so every app
+   control stays clickable. `body` raises specificity so this wins over the
+   widget's injected rules regardless of document order. */
+body .hb-launcher {
+  bottom: calc(var(--chrome-bottom) + 20px);
+}
+/* The feed notice is pinned top-right at 16px with a z-index above the whole
+   app, where it covers the frame toggle, the hero Start button and drawer
+   headers. The host page keeps it below the chrome and the drawers (z 3:
+   above the work surface, under .drawer z 4 and .chrome z 6) and drops it
+   into the free band below the hero row (controls end at y≈111), so it never
+   covers or intercepts app controls; it stays visible and dismissable. */
+body .hb-notice {
+  top: 130px;
+  z-index: 3;
+}
