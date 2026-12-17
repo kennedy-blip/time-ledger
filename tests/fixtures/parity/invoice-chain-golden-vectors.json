@@ -1,0 +1,134 @@
+{
+  "domain": "invoiceChain",
+  "description": "Canonical JSON key ordering and escaping (control characters, quotes, non-ASCII as lowercase \\uXXXX per UTF-16 unit), integer-only validation, genesis hash and chain continuity. recordHash = SHA-256 hex of canonical JSON of the record minus its recordHash field (prevHash included). Genesis prevHash is 64 zeros.",
+  "vectors": [
+    {
+      "name": "canonical-key-order",
+      "kind": "canonical",
+      "value": { "b": 1, "a": 2 },
+      "expect": { "json": "{\"a\":2,\"b\":1}" }
+    },
+    {
+      "name": "canonical-nested",
+      "kind": "canonical",
+      "value": { "z": { "y": 1, "x": [3, 2] }, "a": null },
+      "expect": { "json": "{\"a\":null,\"z\":{\"x\":[3,2],\"y\":1}}" }
+    },
+    {
+      "name": "canonical-empty-structures",
+      "kind": "canonical",
+      "value": { "o": {}, "l": [] },
+      "expect": { "json": "{\"l\":[],\"o\":{}}" }
+    },
+    {
+      "name": "canonical-bools",
+      "kind": "canonical",
+      "value": { "t": true, "f": false },
+      "expect": { "json": "{\"f\":false,\"t\":true}" }
+    },
+    {
+      "name": "canonical-quote-backslash",
+      "kind": "canonical",
+      "value": { "s": "a\"b\\c" },
+      "expect": { "json": "{\"s\":\"a\\\"b\\\\c\"}" }
+    },
+    {
+      "name": "canonical-control-chars",
+      "kind": "canonical",
+      "value": { "s": "\u0000\u000a\u001f" },
+      "expect": { "json": "{\"s\":\"\\u0000\\u000a\\u001f\"}" }
+    },
+    {
+      "name": "canonical-del-char",
+      "kind": "canonical",
+      "value": { "s": "\u007f" },
+      "expect": { "json": "{\"s\":\"\\u007f\"}" }
+    },
+    {
+      "name": "canonical-non-ascii-latin1",
+      "kind": "canonical",
+      "value": { "s": "\u00e9\u00fc" },
+      "expect": { "json": "{\"s\":\"\\u00e9\\u00fc\"}" }
+    },
+    {
+      "name": "canonical-astral-surrogates",
+      "kind": "canonical",
+      "value": { "s": "\ud834\udd1e" },
+      "expect": { "json": "{\"s\":\"\\ud834\\udd1e\"}" }
+    },
+    {
+      "name": "canonical-space-literal",
+      "kind": "canonical",
+      "value": { "s": "a b" },
+      "expect": { "json": "{\"s\":\"a b\"}" }
+    },
+    {
+      "name": "canonical-ascii-range",
+      "kind": "canonical",
+      "value": { "s": " !\"#$%&'()*+,-./0:;<=>?@AZ[\\]^_`az{|}~" },
+      "expect": { "json": "{\"s\":\" !\\\"#$%&'()*+,-./0:;<=>?@AZ[\\\\]^_`az{|}~\"}" }
+    },
+    {
+      "name": "canonical-rejects-float",
+      "kind": "canonical",
+      "value": { "x": 1.5 },
+      "expect": { "error": "ValueError" }
+    },
+    {
+      "name": "chain-genesis",
+      "kind": "chain",
+      "fields": {
+        "sequence": 1,
+        "invoiceNumber": "INV-0001",
+        "issuedAtSec": 1000000,
+        "totalMinor": 12500,
+        "currency": "USD"
+      },
+      "prevHash": null,
+      "expect": { "recordHash": "038ffc1cef20309c113b5ba7324c31acf6dd560346c795b566b1de195df8c440" }
+    },
+    {
+      "name": "chain-second",
+      "kind": "chain",
+      "fields": {
+        "sequence": 2,
+        "invoiceNumber": "INV-0002",
+        "issuedAtSec": 2000000,
+        "totalMinor": -5400,
+        "currency": "KES"
+      },
+      "prevHash": "038ffc1cef20309c113b5ba7324c31acf6dd560346c795b566b1de195df8c440",
+      "expect": { "recordHash": "66a06e43480aab9e337fa4700c1f250bead066fec54aa11003e3d39da36d6f31" }
+    },
+    {
+      "name": "chain-verify-valid",
+      "kind": "verify",
+      "recordsRef": ["chain-genesis", "chain-second"],
+      "expect": { "valid": true, "brokenAtIndex": null, "count": 2 }
+    },
+    {
+      "name": "chain-verify-empty",
+      "kind": "verify",
+      "records": [],
+      "expect": { "valid": true, "brokenAtIndex": null, "count": 0 }
+    },
+    {
+      "name": "chain-verify-tampered-amount",
+      "kind": "verify-tamper",
+      "recordsRef": ["chain-genesis", "chain-second"],
+      "tamper": { "index": 1, "field": "totalMinor", "value": 999 },
+      "expect": { "valid": false, "brokenAtIndex": 1, "count": 2 }
+    },
+    {
+      "name": "chain-verify-tampered-prevhash",
+      "kind": "verify-tamper",
+      "recordsRef": ["chain-genesis", "chain-second"],
+      "tamper": {
+        "index": 1,
+        "field": "prevHash",
+        "value": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "expect": { "valid": false, "brokenAtIndex": 1, "count": 2 }
+    }
+  ]
+}

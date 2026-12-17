@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security config: cleartext is blocked by default. The app makes no
+  network calls unless sync is explicitly configured and enabled; loopback
+  relay development runs in the browser, not here.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

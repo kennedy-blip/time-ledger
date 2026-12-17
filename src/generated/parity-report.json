@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-17T04:36:19.195Z",
+  "python": {
+    "vectorsRun": 125,
+    "passed": 125,
+    "failed": 0,
+    "runner": "tools/parity_check.py"
+  },
+  "javascript": {
+    "vectorsRun": 125,
+    "passed": 125,
+    "failed": 0,
+    "runner": "scripts/run-js-parity.mjs"
+  }
+}

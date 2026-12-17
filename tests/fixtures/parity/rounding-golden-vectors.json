@@ -1,0 +1,246 @@
+{
+  "domain": "rounding",
+  "description": "Rounding rules for every rule/unit combination, zero-second entries, half-up boundaries, and per-project-per-day aggregation. Raw durations are never modified.",
+  "vectors": [
+    {
+      "name": "zero-none",
+      "kind": "single",
+      "rule": "none",
+      "unitSeconds": 60,
+      "seconds": 0,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "zero-up",
+      "kind": "single",
+      "rule": "up",
+      "unitSeconds": 60,
+      "seconds": 0,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "zero-nearest",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "seconds": 0,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "zero-down",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 60,
+      "seconds": 0,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "none-passthrough",
+      "kind": "single",
+      "rule": "none",
+      "unitSeconds": 60,
+      "seconds": 61,
+      "expect": { "roundedSeconds": 61 }
+    },
+    {
+      "name": "up-61-60",
+      "kind": "single",
+      "rule": "up",
+      "unitSeconds": 60,
+      "seconds": 61,
+      "expect": { "roundedSeconds": 120 }
+    },
+    {
+      "name": "nearest-61-60",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "seconds": 61,
+      "expect": { "roundedSeconds": 60 }
+    },
+    {
+      "name": "down-61-60",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 60,
+      "seconds": 61,
+      "expect": { "roundedSeconds": 60 }
+    },
+    {
+      "name": "up-exact-60",
+      "kind": "single",
+      "rule": "up",
+      "unitSeconds": 60,
+      "seconds": 60,
+      "expect": { "roundedSeconds": 60 }
+    },
+    {
+      "name": "half-up-boundary-30-60",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "seconds": 30,
+      "expect": { "roundedSeconds": 60 }
+    },
+    {
+      "name": "half-up-below-29-60",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "seconds": 29,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "down-30-60",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 60,
+      "seconds": 30,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "up-1-60",
+      "kind": "single",
+      "rule": "up",
+      "unitSeconds": 60,
+      "seconds": 1,
+      "expect": { "roundedSeconds": 60 }
+    },
+    {
+      "name": "nearest-3-6-half-up",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 6,
+      "seconds": 3,
+      "expect": { "roundedSeconds": 6 }
+    },
+    {
+      "name": "nearest-2-6",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 6,
+      "seconds": 2,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "nearest-450-900-half-up",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 900,
+      "seconds": 450,
+      "expect": { "roundedSeconds": 900 }
+    },
+    {
+      "name": "nearest-449-900",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 900,
+      "seconds": 449,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "nearest-899-900",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 900,
+      "seconds": 899,
+      "expect": { "roundedSeconds": 900 }
+    },
+    {
+      "name": "up-59-300",
+      "kind": "single",
+      "rule": "up",
+      "unitSeconds": 300,
+      "seconds": 59,
+      "expect": { "roundedSeconds": 300 }
+    },
+    {
+      "name": "down-59-300",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 300,
+      "seconds": 59,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "down-7-6",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 6,
+      "seconds": 7,
+      "expect": { "roundedSeconds": 6 }
+    },
+    {
+      "name": "nearest-8-15",
+      "kind": "single",
+      "rule": "nearest",
+      "unitSeconds": 15,
+      "seconds": 8,
+      "expect": { "roundedSeconds": 15 }
+    },
+    {
+      "name": "down-8-15",
+      "kind": "single",
+      "rule": "down",
+      "unitSeconds": 15,
+      "seconds": 8,
+      "expect": { "roundedSeconds": 0 }
+    },
+    {
+      "name": "agg-per-entry-two-entries",
+      "kind": "aggregate",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "scope": "per-entry",
+      "entries": [
+        { "id": "A", "projectId": "P", "localDay": 0, "startSec": 0, "endSec": 40 },
+        { "id": "B", "projectId": "P", "localDay": 0, "startSec": 0, "endSec": 35 }
+      ],
+      "expect": {
+        "lines": [
+          { "id": "A", "projectId": "P", "localDay": 0, "rawSeconds": 40, "roundedSeconds": 60 },
+          { "id": "B", "projectId": "P", "localDay": 0, "rawSeconds": 35, "roundedSeconds": 60 }
+        ],
+        "totalRawSeconds": 75,
+        "totalRoundedSeconds": 120
+      }
+    },
+    {
+      "name": "agg-per-project-day-same-bucket",
+      "kind": "aggregate",
+      "rule": "nearest",
+      "unitSeconds": 60,
+      "scope": "per-project-day",
+      "entries": [
+        { "id": "A", "projectId": "P", "localDay": 0, "startSec": 0, "endSec": 40 },
+        { "id": "B", "projectId": "P", "localDay": 0, "startSec": 0, "endSec": 35 }
+      ],
+      "expect": {
+        "lines": [{ "id": "A,B", "projectId": "P", "localDay": 0, "rawSeconds": 75, "roundedSeconds": 60 }],
+        "totalRawSeconds": 75,
+        "totalRoundedSeconds": 60
+      }
+    },
+    {
+      "name": "agg-per-project-day-two-projects",
+      "kind": "aggregate",
+      "rule": "up",
+      "unitSeconds": 60,
+      "scope": "per-project-day",
+      "entries": [
+        { "id": "A", "projectId": "P1", "localDay": 0, "startSec": 0, "endSec": 50 },
+        { "id": "B", "projectId": "P2", "localDay": 0, "startSec": 0, "endSec": 50 },
+        { "id": "C", "projectId": "P1", "localDay": 1, "startSec": 0, "endSec": 20 }
+      ],
+      "expect": {
+        "lines": [
+          { "id": "A", "projectId": "P1", "localDay": 0, "rawSeconds": 50, "roundedSeconds": 60 },
+          { "id": "B", "projectId": "P2", "localDay": 0, "rawSeconds": 50, "roundedSeconds": 60 },
+          { "id": "C", "projectId": "P1", "localDay": 1, "rawSeconds": 20, "roundedSeconds": 60 }
+        ],
+        "totalRawSeconds": 120,
+        "totalRoundedSeconds": 180
+      }
+    }
+  ]
+}

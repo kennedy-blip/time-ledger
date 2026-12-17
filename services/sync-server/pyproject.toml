@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "time-ledger-sync-server"
+version = "1.0.0"
+description = "Optional self-host sync relay for TIME-LEDGER — Python 3.12 standard library only"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+[tool.setuptools.packages.find]
+include = ["app*"]

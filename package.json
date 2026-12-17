@@ -1,0 +1,47 @@
+{
+  "name": "time-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TIME-LEDGER — offline-first time tracking and invoice studio",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run check:ts && npm run audit && npm run apk-hub && vite build",
+    "preview": "vite preview",
+    "check:ts": "node scripts/check-no-typescript.mjs",
+    "audit": "node scripts/audit-source.mjs",
+    "apk-hub": "node scripts/prepare-apk-hub.mjs",
+    "parity:js": "node scripts/run-js-parity.mjs",
+    "parity:py": "python3 tools/parity_check.py",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:python": "python3 -m unittest discover -s tests/unit -p 'test_*.py' -v && cd services/sync-server && python3 -m unittest discover -s tests -p 'test_*.py'",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "lint": "prettier --check .",
+    "format": "prettier --write .",
+    "verify:apk": "bash scripts/verify-apk.sh"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "fflate": "^0.8.2",
+    "qrcode-generator": "^2.0.4",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@playwright/test": "^1.49.0",
+    "@sveltejs/vite-plugin-svelte": "^6.0.0",
+    "fake-indexeddb": "^6.0.0",
+    "prettier": "^3.4.0",
+    "prettier-plugin-svelte": "^4.0.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}

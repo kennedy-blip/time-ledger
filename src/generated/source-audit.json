@@ -1,0 +1,1013 @@
+{
+  "generatedAt": "2026-12-17T04:40:02.163Z",
+  "generator": "scripts/audit-source.mjs",
+  "totals": {
+    "executableLines": 13844,
+    "executableBytes": 485031,
+    "executableFiles": 96,
+    "nonExecutableLines": 5271,
+    "nonExecutableBytes": 249928,
+    "nonExecutableFiles": 61
+  },
+  "plannedShare": {
+    "svelte": 0.46,
+    "javascript": 0.28,
+    "python": 0.13,
+    "kotlin": 0.07,
+    "glsl": 0.03,
+    "css": 0.03
+  },
+  "actual": {
+    "svelte": {
+      "files": 20,
+      "lines": 3498,
+      "bytes": 133719,
+      "lineShare": 0.2527,
+      "byteShare": 0.2757
+    },
+    "javascript": {
+      "files": 54,
+      "lines": 7273,
+      "bytes": 250996,
+      "lineShare": 0.5254,
+      "byteShare": 0.5175
+    },
+    "python": {
+      "files": 15,
+      "lines": 1773,
+      "bytes": 66761,
+      "lineShare": 0.1281,
+      "byteShare": 0.1376
+    },
+    "kotlin": {
+      "files": 4,
+      "lines": 364,
+      "bytes": 13828,
+      "lineShare": 0.0263,
+      "byteShare": 0.0285
+    },
+    "glsl": {
+      "files": 2,
+      "lines": 81,
+      "bytes": 2090,
+      "lineShare": 0.0059,
+      "byteShare": 0.0043
+    },
+    "css": {
+      "files": 1,
+      "lines": 855,
+      "bytes": 17637,
+      "lineShare": 0.0618,
+      "byteShare": 0.0364
+    }
+  },
+  "typeScript": {
+    "filesFound": 0,
+    "share": 0,
+    "verdict": "PASS — 0.0% TypeScript"
+  },
+  "files": [
+    {
+      "path": ".github/workflows/build-and-bundle-apk.yml",
+      "language": "other",
+      "lines": 93,
+      "bytes": 3090
+    },
+    {
+      "path": ".github/workflows/build-and-test.yml",
+      "language": "other",
+      "lines": 103,
+      "bytes": 3981
+    },
+    {
+      "path": ".gitignore",
+      "language": "other",
+      "lines": 23,
+      "bytes": 288
+    },
+    {
+      "path": ".prettierignore",
+      "language": "other",
+      "lines": 10,
+      "bytes": 102
+    },
+    {
+      "path": ".prettierrc.json",
+      "language": "other",
+      "lines": 8,
+      "bytes": 122
+    },
+    {
+      "path": "README.md",
+      "language": "other",
+      "lines": 123,
+      "bytes": 7053
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "language": "other",
+      "lines": 60,
+      "bytes": 3592
+    },
+    {
+      "path": "android/app/.gitignore",
+      "language": "other",
+      "lines": 3,
+      "bytes": 26
+    },
+    {
+      "path": "android/app/build.gradle",
+      "language": "other",
+      "lines": 60,
+      "bytes": 2208
+    },
+    {
+      "path": "android/app/proguard-rules.pro",
+      "language": "other",
+      "lines": 22,
+      "bytes": 751
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "language": "other",
+      "lines": 49,
+      "bytes": 1897
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/timeledger/app/DocumentIOPlugin.kt",
+      "language": "kotlin",
+      "lines": 195,
+      "bytes": 7921
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/timeledger/app/DocumentStreamHelper.kt",
+      "language": "kotlin",
+      "lines": 91,
+      "bytes": 3451
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/timeledger/app/MainActivity.kt",
+      "language": "kotlin",
+      "lines": 19,
+      "bytes": 568
+    },
+    {
+      "path": "android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "language": "other",
+      "lines": 171,
+      "bytes": 5606
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml",
+      "language": "other",
+      "lines": 35,
+      "bytes": 1880
+    },
+    {
+      "path": "android/app/src/main/res/layout/activity_main.xml",
+      "language": "other",
+      "lines": 13,
+      "bytes": 535
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "language": "other",
+      "lines": 5,
+      "bytes": 265
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "language": "other",
+      "lines": 5,
+      "bytes": 265
+    },
+    {
+      "path": "android/app/src/main/res/values/ic_launcher_background.xml",
+      "language": "other",
+      "lines": 4,
+      "bytes": 120
+    },
+    {
+      "path": "android/app/src/main/res/values/strings.xml",
+      "language": "other",
+      "lines": 8,
+      "bytes": 298
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "language": "other",
+      "lines": 22,
+      "bytes": 823
+    },
+    {
+      "path": "android/app/src/main/res/xml/file_paths.xml",
+      "language": "other",
+      "lines": 7,
+      "bytes": 286
+    },
+    {
+      "path": "android/app/src/main/res/xml/network_security_config.xml",
+      "language": "other",
+      "lines": 10,
+      "bytes": 358
+    },
+    {
+      "path": "android/app/src/test/kotlin/com/timeledger/app/DocumentIOPluginTest.kt",
+      "language": "kotlin",
+      "lines": 59,
+      "bytes": 1888
+    },
+    {
+      "path": "android/build.gradle",
+      "language": "other",
+      "lines": 28,
+      "bytes": 601
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "language": "other",
+      "lines": 8,
+      "bytes": 253
+    },
+    {
+      "path": "android/gradle.properties",
+      "language": "other",
+      "lines": 23,
+      "bytes": 987
+    },
+    {
+      "path": "android/gradlew",
+      "language": "other",
+      "lines": 253,
+      "bytes": 8762
+    },
+    {
+      "path": "android/settings.gradle",
+      "language": "other",
+      "lines": 5,
+      "bytes": 208
+    },
+    {
+      "path": "android/variables.gradle",
+      "language": "other",
+      "lines": 16,
+      "bytes": 497
+    },
+    {
+      "path": "capacitor.config.json",
+      "language": "other",
+      "lines": 20,
+      "bytes": 359
+    },
+    {
+      "path": "index.html",
+      "language": "other",
+      "lines": 21,
+      "bytes": 735
+    },
+    {
+      "path": "jsconfig.json",
+      "language": "other",
+      "lines": 18,
+      "bytes": 448
+    },
+    {
+      "path": "package.json",
+      "language": "other",
+      "lines": 46,
+      "bytes": 1373
+    },
+    {
+      "path": "playwright.config.js",
+      "language": "javascript",
+      "lines": 24,
+      "bytes": 575
+    },
+    {
+      "path": "public/icons/icon.svg",
+      "language": "other",
+      "lines": 14,
+      "bytes": 782
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "language": "other",
+      "lines": 18,
+      "bytes": 633
+    },
+    {
+      "path": "public/sw.js",
+      "language": "javascript",
+      "lines": 57,
+      "bytes": 1617
+    },
+    {
+      "path": "scripts/audit-source.mjs",
+      "language": "javascript",
+      "lines": 209,
+      "bytes": 5675
+    },
+    {
+      "path": "scripts/check-no-typescript.mjs",
+      "language": "javascript",
+      "lines": 109,
+      "bytes": 3110
+    },
+    {
+      "path": "scripts/prepare-apk-hub.mjs",
+      "language": "javascript",
+      "lines": 182,
+      "bytes": 6397
+    },
+    {
+      "path": "scripts/run-js-parity.mjs",
+      "language": "javascript",
+      "lines": 343,
+      "bytes": 11677
+    },
+    {
+      "path": "scripts/verify-apk.sh",
+      "language": "other",
+      "lines": 67,
+      "bytes": 2146
+    },
+    {
+      "path": "services/sync-server/README.md",
+      "language": "other",
+      "lines": 64,
+      "bytes": 2893
+    },
+    {
+      "path": "services/sync-server/app/__init__.py",
+      "language": "python",
+      "lines": 4,
+      "bytes": 125
+    },
+    {
+      "path": "services/sync-server/app/__pycache__/__init__.cpython-311.pyc",
+      "language": "other",
+      "lines": 7,
+      "bytes": 361
+    },
+    {
+      "path": "services/sync-server/app/__pycache__/main.cpython-311.pyc",
+      "language": "other",
+      "lines": 107,
+      "bytes": 16792
+    },
+    {
+      "path": "services/sync-server/app/__pycache__/protocol.cpython-311.pyc",
+      "language": "other",
+      "lines": 74,
+      "bytes": 9567
+    },
+    {
+      "path": "services/sync-server/app/__pycache__/storage.cpython-311.pyc",
+      "language": "other",
+      "lines": 61,
+      "bytes": 6855
+    },
+    {
+      "path": "services/sync-server/app/main.py",
+      "language": "python",
+      "lines": 196,
+      "bytes": 7694
+    },
+    {
+      "path": "services/sync-server/app/protocol.py",
+      "language": "python",
+      "lines": 127,
+      "bytes": 4363
+    },
+    {
+      "path": "services/sync-server/app/storage.py",
+      "language": "python",
+      "lines": 85,
+      "bytes": 3394
+    },
+    {
+      "path": "services/sync-server/pyproject.toml",
+      "language": "other",
+      "lines": 14,
+      "bytes": 353
+    },
+    {
+      "path": "services/sync-server/tests/__pycache__/test_relay.cpython-311.pyc",
+      "language": "other",
+      "lines": 114,
+      "bytes": 19801
+    },
+    {
+      "path": "services/sync-server/tests/test_relay.py",
+      "language": "python",
+      "lines": 151,
+      "bytes": 6083
+    },
+    {
+      "path": "src/App.svelte",
+      "language": "svelte",
+      "lines": 89,
+      "bytes": 3370
+    },
+    {
+      "path": "src/app.css",
+      "language": "css",
+      "lines": 855,
+      "bytes": 17637
+    },
+    {
+      "path": "src/components/AppShell.svelte",
+      "language": "svelte",
+      "lines": 223,
+      "bytes": 9814
+    },
+    {
+      "path": "src/components/CommandPalette.svelte",
+      "language": "svelte",
+      "lines": 115,
+      "bytes": 3875
+    },
+    {
+      "path": "src/components/Drawer.svelte",
+      "language": "svelte",
+      "lines": 111,
+      "bytes": 2881
+    },
+    {
+      "path": "src/components/EntryEditor.svelte",
+      "language": "svelte",
+      "lines": 155,
+      "bytes": 5331
+    },
+    {
+      "path": "src/components/GooeyDock.svelte",
+      "language": "svelte",
+      "lines": 80,
+      "bytes": 3469
+    },
+    {
+      "path": "src/components/TimerBar.svelte",
+      "language": "svelte",
+      "lines": 71,
+      "bytes": 2096
+    },
+    {
+      "path": "src/components/Underlay.svelte",
+      "language": "svelte",
+      "lines": 61,
+      "bytes": 1956
+    },
+    {
+      "path": "src/components/UtilizationRing.svelte",
+      "language": "svelte",
+      "lines": 34,
+      "bytes": 1262
+    },
+    {
+      "path": "src/generated/parity-report.json",
+      "language": "other",
+      "lines": 16,
+      "bytes": 288
+    },
+    {
+      "path": "src/generated/source-audit.json",
+      "language": "other",
+      "lines": 660,
+      "bytes": 14212
+    },
+    {
+      "path": "src/lib/backup/backup.js",
+      "language": "javascript",
+      "lines": 264,
+      "bytes": 8768
+    },
+    {
+      "path": "src/lib/clock/clock.js",
+      "language": "javascript",
+      "lines": 80,
+      "bytes": 2270
+    },
+    {
+      "path": "src/lib/csv/csv.js",
+      "language": "javascript",
+      "lines": 124,
+      "bytes": 3320
+    },
+    {
+      "path": "src/lib/db/vault.js",
+      "language": "javascript",
+      "lines": 232,
+      "bytes": 7501
+    },
+    {
+      "path": "src/lib/ics/ics.js",
+      "language": "javascript",
+      "lines": 92,
+      "bytes": 2931
+    },
+    {
+      "path": "src/lib/invoice/canonical.js",
+      "language": "javascript",
+      "lines": 68,
+      "bytes": 2217
+    },
+    {
+      "path": "src/lib/invoice/chain.js",
+      "language": "javascript",
+      "lines": 80,
+      "bytes": 2940
+    },
+    {
+      "path": "src/lib/invoice/numbering.js",
+      "language": "javascript",
+      "lines": 43,
+      "bytes": 1503
+    },
+    {
+      "path": "src/lib/invoice/printHtml.js",
+      "language": "javascript",
+      "lines": 104,
+      "bytes": 4753
+    },
+    {
+      "path": "src/lib/invoice/sha256.js",
+      "language": "javascript",
+      "lines": 111,
+      "bytes": 3646
+    },
+    {
+      "path": "src/lib/money/money.js",
+      "language": "javascript",
+      "lines": 123,
+      "bytes": 4277
+    },
+    {
+      "path": "src/lib/services/directory.js",
+      "language": "javascript",
+      "lines": 193,
+      "bytes": 6217
+    },
+    {
+      "path": "src/lib/services/entries.js",
+      "language": "javascript",
+      "lines": 330,
+      "bytes": 10788
+    },
+    {
+      "path": "src/lib/services/exporter.js",
+      "language": "javascript",
+      "lines": 127,
+      "bytes": 3977
+    },
+    {
+      "path": "src/lib/services/gatekeeper.js",
+      "language": "javascript",
+      "lines": 212,
+      "bytes": 7996
+    },
+    {
+      "path": "src/lib/services/ids.js",
+      "language": "javascript",
+      "lines": 23,
+      "bytes": 850
+    },
+    {
+      "path": "src/lib/services/invoices.js",
+      "language": "javascript",
+      "lines": 341,
+      "bytes": 11968
+    },
+    {
+      "path": "src/lib/services/nativeBridge.js",
+      "language": "javascript",
+      "lines": 103,
+      "bytes": 3348
+    },
+    {
+      "path": "src/lib/services/timerEngine.js",
+      "language": "javascript",
+      "lines": 126,
+      "bytes": 4290
+    },
+    {
+      "path": "src/lib/shaders/liquid-underlay.frag.glsl",
+      "language": "glsl",
+      "lines": 68,
+      "bytes": 1824
+    },
+    {
+      "path": "src/lib/shaders/liquid-underlay.vert.glsl",
+      "language": "glsl",
+      "lines": 13,
+      "bytes": 266
+    },
+    {
+      "path": "src/lib/shaders/shader.js",
+      "language": "javascript",
+      "lines": 135,
+      "bytes": 3989
+    },
+    {
+      "path": "src/lib/stores/state.svelte.js",
+      "language": "javascript",
+      "lines": 356,
+      "bytes": 10518
+    },
+    {
+      "path": "src/lib/sync/backoff.js",
+      "language": "javascript",
+      "lines": 44,
+      "bytes": 1815
+    },
+    {
+      "path": "src/lib/sync/crdt.js",
+      "language": "javascript",
+      "lines": 215,
+      "bytes": 6190
+    },
+    {
+      "path": "src/lib/sync/crypto.js",
+      "language": "javascript",
+      "lines": 124,
+      "bytes": 3742
+    },
+    {
+      "path": "src/lib/sync/relayProtocol.js",
+      "language": "javascript",
+      "lines": 167,
+      "bytes": 5908
+    },
+    {
+      "path": "src/lib/sync/syncClient.js",
+      "language": "javascript",
+      "lines": 218,
+      "bytes": 8316
+    },
+    {
+      "path": "src/lib/time/bucketing.js",
+      "language": "javascript",
+      "lines": 84,
+      "bytes": 3052
+    },
+    {
+      "path": "src/lib/time/duration.js",
+      "language": "javascript",
+      "lines": 52,
+      "bytes": 1422
+    },
+    {
+      "path": "src/lib/time/overlap.js",
+      "language": "javascript",
+      "lines": 112,
+      "bytes": 3992
+    },
+    {
+      "path": "src/lib/time/rounding.js",
+      "language": "javascript",
+      "lines": 96,
+      "bytes": 3382
+    },
+    {
+      "path": "src/lib/workers/aggregation.worker.js",
+      "language": "javascript",
+      "lines": 97,
+      "bytes": 3722
+    },
+    {
+      "path": "src/lib/workers/search.worker.js",
+      "language": "javascript",
+      "lines": 128,
+      "bytes": 4343
+    },
+    {
+      "path": "src/main.js",
+      "language": "javascript",
+      "lines": 20,
+      "bytes": 585
+    },
+    {
+      "path": "src/screens/AdminScreen.svelte",
+      "language": "svelte",
+      "lines": 298,
+      "bytes": 11729
+    },
+    {
+      "path": "src/screens/ApkHubScreen.svelte",
+      "language": "svelte",
+      "lines": 126,
+      "bytes": 5418
+    },
+    {
+      "path": "src/screens/AuditScreen.svelte",
+      "language": "svelte",
+      "lines": 165,
+      "bytes": 6270
+    },
+    {
+      "path": "src/screens/DirectoryScreen.svelte",
+      "language": "svelte",
+      "lines": 280,
+      "bytes": 10520
+    },
+    {
+      "path": "src/screens/ExportScreen.svelte",
+      "language": "svelte",
+      "lines": 254,
+      "bytes": 10097
+    },
+    {
+      "path": "src/screens/FocusScreen.svelte",
+      "language": "svelte",
+      "lines": 159,
+      "bytes": 5480
+    },
+    {
+      "path": "src/screens/InvoicesScreen.svelte",
+      "language": "svelte",
+      "lines": 338,
+      "bytes": 14097
+    },
+    {
+      "path": "src/screens/RoundingLabScreen.svelte",
+      "language": "svelte",
+      "lines": 141,
+      "bytes": 5130
+    },
+    {
+      "path": "src/screens/SettingsScreen.svelte",
+      "language": "svelte",
+      "lines": 172,
+      "bytes": 7550
+    },
+    {
+      "path": "src/screens/SyncScreen.svelte",
+      "language": "svelte",
+      "lines": 269,
+      "bytes": 10443
+    },
+    {
+      "path": "src/screens/TimesheetScreen.svelte",
+      "language": "svelte",
+      "lines": 357,
+      "bytes": 12931
+    },
+    {
+      "path": "svelte.config.js",
+      "language": "javascript",
+      "lines": 12,
+      "bytes": 237
+    },
+    {
+      "path": "tests/e2e/core-flows.spec.js",
+      "language": "javascript",
+      "lines": 175,
+      "bytes": 8003
+    },
+    {
+      "path": "tests/e2e/shell-and-safety.spec.js",
+      "language": "javascript",
+      "lines": 214,
+      "bytes": 9575
+    },
+    {
+      "path": "tests/fixtures/parity/duration-golden-vectors.json",
+      "language": "other",
+      "lines": 180,
+      "bytes": 5133
+    },
+    {
+      "path": "tests/fixtures/parity/expected-output.json",
+      "language": "other",
+      "lines": 755,
+      "bytes": 16772
+    },
+    {
+      "path": "tests/fixtures/parity/ics-csv-golden-vectors.json",
+      "language": "other",
+      "lines": 200,
+      "bytes": 4933
+    },
+    {
+      "path": "tests/fixtures/parity/invoice-chain-golden-vectors.json",
+      "language": "other",
+      "lines": 135,
+      "bytes": 4328
+    },
+    {
+      "path": "tests/fixtures/parity/money-golden-vectors.json",
+      "language": "other",
+      "lines": 307,
+      "bytes": 6399
+    },
+    {
+      "path": "tests/fixtures/parity/overlap-golden-vectors.json",
+      "language": "other",
+      "lines": 143,
+      "bytes": 4021
+    },
+    {
+      "path": "tests/fixtures/parity/rounding-golden-vectors.json",
+      "language": "other",
+      "lines": 247,
+      "bytes": 6408
+    },
+    {
+      "path": "tests/fixtures/parity/sync-golden-vectors.json",
+      "language": "other",
+      "lines": 145,
+      "bytes": 5662
+    },
+    {
+      "path": "tests/integration/transactions.test.js",
+      "language": "javascript",
+      "lines": 361,
+      "bytes": 13556
+    },
+    {
+      "path": "tests/unit/__pycache__/test_python_core.cpython-311.pyc",
+      "language": "other",
+      "lines": 103,
+      "bytes": 21458
+    },
+    {
+      "path": "tests/unit/crdt-clock-search.test.js",
+      "language": "javascript",
+      "lines": 201,
+      "bytes": 7255
+    },
+    {
+      "path": "tests/unit/duration.test.js",
+      "language": "javascript",
+      "lines": 48,
+      "bytes": 1550
+    },
+    {
+      "path": "tests/unit/ics-csv.test.js",
+      "language": "javascript",
+      "lines": 88,
+      "bytes": 3383
+    },
+    {
+      "path": "tests/unit/invoice-chain.test.js",
+      "language": "javascript",
+      "lines": 106,
+      "bytes": 4785
+    },
+    {
+      "path": "tests/unit/money.test.js",
+      "language": "javascript",
+      "lines": 81,
+      "bytes": 2687
+    },
+    {
+      "path": "tests/unit/overlap.test.js",
+      "language": "javascript",
+      "lines": 102,
+      "bytes": 3242
+    },
+    {
+      "path": "tests/unit/rounding.test.js",
+      "language": "javascript",
+      "lines": 59,
+      "bytes": 2236
+    },
+    {
+      "path": "tests/unit/sync-protocol.test.js",
+      "language": "javascript",
+      "lines": 135,
+      "bytes": 5832
+    },
+    {
+      "path": "tests/unit/test_python_core.py",
+      "language": "python",
+      "lines": 174,
+      "bytes": 7346
+    },
+    {
+      "path": "tests/unit/vault.test.js",
+      "language": "javascript",
+      "lines": 85,
+      "bytes": 3744
+    },
+    {
+      "path": "tools/parity_check.py",
+      "language": "python",
+      "lines": 293,
+      "bytes": 12004
+    },
+    {
+      "path": "tools/time_ledger_core/__init__.py",
+      "language": "python",
+      "lines": 10,
+      "bytes": 339
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/__init__.cpython-311.pyc",
+      "language": "other",
+      "lines": 9,
+      "bytes": 561
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/csv_safety.cpython-311.pyc",
+      "language": "other",
+      "lines": 90,
+      "bytes": 6879
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/duration.cpython-311.pyc",
+      "language": "other",
+      "lines": 70,
+      "bytes": 5935
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/ics.cpython-311.pyc",
+      "language": "other",
+      "lines": 55,
+      "bytes": 6687
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/invoice_chain.cpython-311.pyc",
+      "language": "other",
+      "lines": 84,
+      "bytes": 9304
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/money.cpython-311.pyc",
+      "language": "other",
+      "lines": 75,
+      "bytes": 7509
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/overlap.cpython-311.pyc",
+      "language": "other",
+      "lines": 84,
+      "bytes": 7945
+    },
+    {
+      "path": "tools/time_ledger_core/__pycache__/rounding.cpython-311.pyc",
+      "language": "other",
+      "lines": 72,
+      "bytes": 6397
+    },
+    {
+      "path": "tools/time_ledger_core/csv_safety.py",
+      "language": "python",
+      "lines": 115,
+      "bytes": 3579
+    },
+    {
+      "path": "tools/time_ledger_core/duration.py",
+      "language": "python",
+      "lines": 86,
+      "bytes": 3000
+    },
+    {
+      "path": "tools/time_ledger_core/ics.py",
+      "language": "python",
+      "lines": 94,
+      "bytes": 3038
+    },
+    {
+      "path": "tools/time_ledger_core/invoice_chain.py",
+      "language": "python",
+      "lines": 129,
+      "bytes": 4681
+    },
+    {
+      "path": "tools/time_ledger_core/money.py",
+      "language": "python",
+      "lines": 117,
+      "bytes": 4002
+    },
+    {
+      "path": "tools/time_ledger_core/overlap.py",
+      "language": "python",
+      "lines": 91,
+      "bytes": 3582
+    },
+    {
+      "path": "tools/time_ledger_core/rounding.py",
+      "language": "python",
+      "lines": 101,
+      "bytes": 3531
+    },
+    {
+      "path": "vercel.json",
+      "language": "other",
+      "lines": 29,
+      "bytes": 1145
+    },
+    {
+      "path": "vite.config.js",
+      "language": "javascript",
+      "lines": 41,
+      "bytes": 867
+    },
+    {
+      "path": "vitest.config.js",
+      "language": "javascript",
+      "lines": 17,
+      "bytes": 457
+    }
+  ]
+}

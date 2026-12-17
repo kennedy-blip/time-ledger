@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "$lib/*": ["src/lib/*"],
+      "$components/*": ["src/components/*"],
+      "$screens/*": ["src/screens/*"]
+    },
+    "checkJs": false,
+    "allowJs": true,
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src/**/*.js", "src/**/*.svelte", "scripts/**/*.mjs", "tests/**/*.js"],
+  "exclude": ["node_modules", "dist", "android"]
+}
