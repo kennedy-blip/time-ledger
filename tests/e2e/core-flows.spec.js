@@ -70,6 +70,58 @@ test.describe('timer and entries', () => {
   });
 });
 
+test.describe('entry splitting', () => {
+  test('splits a logged block at the suggested midpoint without changing totals', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Timesheet' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Timesheet' });
+    await page.getByRole('button', { name: 'Add manual entry' }).click();
+    await page.getByLabel('Description (≤ 500 characters)').fill('Split candidate');
+    await page.getByLabel('Billable', { exact: true }).check();
+    await page.getByLabel('Use a duration instead of an end time').check();
+    await page.getByLabel('Duration (minutes)').fill('240');
+    await page.getByRole('button', { name: 'Add entry' }).click();
+    await expect(page.getByText('Entry added')).toBeVisible();
+    // the four-hour block is the week's total
+    await expect(drawer.getByText('04:00:00').first()).toBeVisible();
+
+    await drawer.getByRole('button', { name: 'Split', exact: true }).click();
+    await expect(drawer.getByRole('heading', { name: 'Split entry' })).toBeVisible();
+    // the default split point is the midpoint, previewed before anything is saved
+    await expect(drawer.getByText(/First 02:00:00/)).toBeVisible();
+    await expect(drawer.getByText(/04:00:00 \(unchanged\)/)).toBeVisible();
+    await drawer.getByRole('button', { name: 'Split entry' }).click();
+    await expect(page.getByText('Entry split — 02:00:00 + 02:00:00')).toBeVisible();
+
+    // two rows now, each two hours, and the weekly total is untouched
+    await expect(drawer.getByText('Split candidate')).toHaveCount(2);
+    await expect(drawer.getByText('02:00:00').first()).toBeVisible();
+    await expect(drawer.getByText('04:00:00').first()).toBeVisible();
+    // billable flags survived on both halves
+    await expect(drawer.getByRole('cell', { name: 'yes' })).toHaveCount(2);
+  });
+
+  test('refuses an invalid split point instead of saving a zero-length half', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Timesheet' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Timesheet' });
+    await page.getByRole('button', { name: 'Add manual entry' }).click();
+    await page.getByLabel('Description (≤ 500 characters)').fill('Boundary guard');
+    await page.getByLabel('Use a duration instead of an end time').check();
+    await page.getByLabel('Duration (minutes)').fill('60');
+    await page.getByRole('button', { name: 'Add entry' }).click();
+    await expect(page.getByText('Entry added')).toBeVisible();
+
+    await drawer.getByRole('button', { name: 'Split', exact: true }).click();
+    // a split point outside the block cannot leave two valid halves
+    await page.getByLabel('Split date').fill('2001-01-01');
+    await expect(drawer.getByText(/strictly inside the entry/)).toBeVisible();
+    await expect(drawer.getByRole('button', { name: 'Split entry' })).toBeDisabled();
+    await drawer.getByRole('button', { name: 'Cancel split' }).click();
+    await expect(drawer.getByText('Boundary guard')).toHaveCount(1);
+  });
+});
+
 test.describe('billing', () => {
   test('draft → issue flow freezes the invoice and appends to the hash chain', async ({ page }) => {
     await page.goto('/');

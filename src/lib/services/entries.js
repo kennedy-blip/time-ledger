@@ -11,6 +11,7 @@ import { openVault, txOps, withTransaction, STORE_NAMES } from '../db/vault.js';
 import { recordId } from './ids.js';
 import { floorMsToSeconds } from '../time/duration.js';
 import { currentUtcOffsetMinutes } from '../time/bucketing.js';
+import { planSplit, splitMessage } from '../time/split.js';
 
 export const MAX_DESCRIPTION = 500;
 export const MAX_NOTES = 5000;
@@ -240,6 +241,65 @@ export async function duplicateEntries(ids, opts = {}) {
       opts.deviceId ?? 'local'
     );
     return created;
+  });
+}
+
+/**
+ * Split one entry into two at `atUtcSec` in a single transaction.
+ *
+ * The halves keep every field of the original (description, client, project,
+ * tags, billable, notes, utcOffsetMinutes); only the ids and timestamps differ.
+ * Durations are conserved exactly — `first + second === original`.
+ *
+ * Two ordinary revision records are written (`entry.update` for the shortened
+ * first half and `entry.create` for the second), so undo/redo and CRDT sync
+ * need no new operation type. Entries already frozen on an issued invoice are
+ * refused: splitting them would silently change invoiced amounts.
+ */
+export async function splitEntry(id, atUtcSec, opts = {}) {
+  const nowMs = Date.now();
+  return withTransaction(['entries', 'revisions', 'vaultState'], 'readwrite', async (tx) => {
+    const entries = txOps(tx, 'entries');
+    const before = await entries.get(id);
+    if (!before || before.kind !== 'entry' || before.deletedAt) {
+      throw new EntryValidationError('entry not found', 'not-found');
+    }
+    if (before.invoiceId) {
+      throw new EntryValidationError(splitMessage('invoiced'), 'invoiced');
+    }
+    const plan = planSplit(before, atUtcSec);
+    if (!plan.ok) throw new EntryValidationError(plan.message, plan.code);
+
+    const first = { ...before, endUtcSec: plan.atUtcSec, updatedAtMs: nowMs };
+    const second = {
+      ...before,
+      id: recordId('entry'),
+      startUtcSec: plan.atUtcSec,
+      createdAtMs: nowMs,
+      updatedAtMs: nowMs,
+      invoiceId: null,
+      crdtState: null
+    };
+    const lamport = await nextLamport(tx);
+    await entries.put(first);
+    await entries.put(second);
+    await appendRevision(
+      tx,
+      'entry.update',
+      { before, after: first },
+      { before: first, after: before },
+      lamport,
+      opts.deviceId ?? 'local'
+    );
+    await appendRevision(tx, 'entry.create', { after: second }, { id: second.id }, lamport, opts.deviceId ?? 'local');
+    return {
+      first,
+      second,
+      atUtcSec: plan.atUtcSec,
+      firstSeconds: plan.firstSeconds,
+      secondSeconds: plan.secondSeconds,
+      totalSeconds: plan.totalSeconds
+    };
   });
 }
 
