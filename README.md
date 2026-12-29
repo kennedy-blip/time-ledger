@@ -20,6 +20,12 @@ with a full Gradle wrapper.
   UTC timestamps, resumed on boot), with overlap warnings and "are you sure?" on stop.
 - **Timesheet** with worker-backed search (`tag:`, `text:`, `billable:yes` …), bulk
   actions with real undo toasts, inline editing and manual entry with full validation.
+- **Split a block in two** — one click in the Timesheet splits a logged entry at a chosen
+  local date/time (the default is the nearest whole minute to its midpoint). Both halves
+  keep the description, client, project, tags, billable flag and notes; durations are
+  conserved to the second and the change is written as ordinary reversible revisions, so
+  undo and sync keep working. Entries already frozen on an issued invoice are refused —
+  credit the invoice instead of silently changing invoiced amounts.
 - **Rounding Lab** — every rounding rule side-by-side; raw durations are never modified.
 - **Overlap Auditor & Gap Finder** — half-open `[start, end)` intervals, ±5 min slack,
   deterministic reports, reviewable auto-fix plans.

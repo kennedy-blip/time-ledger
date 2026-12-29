@@ -2,7 +2,8 @@
   /**
    * TimesheetScreen.svelte — weekly grid grouped by project with per-day,
    * per-row and per-week totals, the Billable Utilization Ring (computed
-   * from entries), full keyboard navigation, editing and bulk actions.
+   * from entries), full keyboard navigation, editing, splitting and bulk
+   * actions.
    * Day bucketing splits entries at local midnight deterministically.
    */
   import {
@@ -13,6 +14,7 @@
     removeEntries,
     undoDelete,
     duplicateEntryList,
+    splitEntryAt,
     bulkEditEntries,
     editEntry,
     toast,
@@ -27,6 +29,7 @@
     splitEntryAcrossLocalDays
   } from '$lib/time/bucketing.js';
   import { formatDuration } from '$lib/time/duration.js';
+  import { planSplit, splitMessage, suggestSplitPoint } from '$lib/time/split.js';
   import UtilizationRing from '$components/UtilizationRing.svelte';
   import EntryEditor from '$components/EntryEditor.svelte';
 
@@ -90,6 +93,9 @@
   let selected = $state([]);
   let editing = $state(null);
   let showAdd = $state(false);
+  let splitting = $state(null);
+  let splitDate = $state('');
+  let splitTime = $state('');
   let searchQuery = $state('');
   let searchResults = $state(null);
   let worker = $state(null);
@@ -173,6 +179,43 @@
     ui.weekStart = v;
     thisWeek();
     await saveSetting('weekStart', v);
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  // Open the split panel on the entry's suggested midpoint (local time).
+  function openSplit(entry) {
+    splitting = entry;
+    const at = suggestSplitPoint(entry) ?? entry.startUtcSec;
+    const d = new Date(at * 1000);
+    splitDate = `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    splitTime = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+  }
+
+  // Local date/time input → epoch seconds, then the pure planner decides.
+  const splitPlan = $derived.by(() => {
+    if (!splitting) return null;
+    if (splitting.invoiceId) return { ok: false, code: 'invoiced', message: splitMessage('invoiced') };
+    if (!splitDate || !splitTime) {
+      return { ok: false, code: 'bad-input', message: 'Choose a split date and time.' };
+    }
+    const atMs = new Date(`${splitDate}T${splitTime}:00`).getTime();
+    if (!Number.isFinite(atMs)) {
+      return { ok: false, code: 'bad-input', message: splitMessage('bad-input') };
+    }
+    return planSplit(splitting, Math.floor(atMs / 1000));
+  });
+
+  async function confirmSplit() {
+    if (!splitting || !splitPlan?.ok) return;
+    try {
+      await splitEntryAt(splitting.id, splitPlan.atUtcSec);
+      splitting = null;
+    } catch (e) {
+      toast(String(e?.message ?? e), 'warn');
+    }
   }
 </script>
 
@@ -297,6 +340,7 @@
             <td>{e.billable ? 'yes' : 'no'}</td>
             <td>
               <button class="ghost tiny" onclick={() => (editing = e)}>Edit</button>
+              <button class="ghost tiny" onclick={() => openSplit(e)}>Split</button>
             </td>
           </tr>
         {/each}
@@ -342,6 +386,44 @@
     <div class="panel">
       <h3>Manual entry</h3>
       <EntryEditor ondone={() => (showAdd = false)} />
+    </div>
+  {/if}
+
+  {#if splitting}
+    <div class="panel">
+      <h3>Split entry</h3>
+      <p class="tiny muted">
+        {splitting.description || 'Unassigned'} ·
+        <span class="mono">
+          {new Date(splitting.startUtcSec * 1000).toISOString().slice(0, 16).replace('T', ' ')} →
+          {new Date(splitting.endUtcSec * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC
+        </span>
+        · <span class="mono">{formatDuration(splitting.endUtcSec - splitting.startUtcSec)}</span>
+      </p>
+      <div class="grid-2">
+        <div>
+          <label for="sp-date">Split date</label>
+          <input id="sp-date" type="date" bind:value={splitDate} />
+        </div>
+        <div>
+          <label for="sp-time">Split time</label>
+          <input id="sp-time" type="time" bind:value={splitTime} />
+        </div>
+      </div>
+      <p class="tiny" aria-live="polite">
+        {#if splitPlan?.ok}
+          First <span class="mono">{formatDuration(splitPlan.firstSeconds)}</span> + second
+          <span class="mono">{formatDuration(splitPlan.secondSeconds)}</span> =
+          <span class="mono">{formatDuration(splitPlan.totalSeconds)}</span> (unchanged). Both halves keep the
+          client, project, tags, billable flag and notes.
+        {:else}
+          <span style="color: var(--danger)">{splitPlan?.message ?? ''}</span>
+        {/if}
+      </p>
+      <div class="row">
+        <button class="primary" disabled={!splitPlan?.ok} onclick={confirmSplit}>Split entry</button>
+        <button class="ghost" onclick={() => (splitting = null)}>Cancel split</button>
+      </div>
     </div>
   {/if}
 

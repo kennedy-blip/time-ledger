@@ -23,6 +23,7 @@ import {
   deleteEntries,
   restoreEntries,
   duplicateEntries,
+  splitEntry,
   bulkEdit,
   liveEntries,
   validateEntry
@@ -40,6 +41,7 @@ import { composeDraft, issueDraft, composeCreditNote, verifyInvoiceChain } from 
 import { findOverlaps, findInvalid, findGaps, proposeTrimFix } from '../time/overlap.js';
 import { applyTrimFix } from '../services/entries.js';
 import { ClockSanityMonitor } from '../clock/clock.js';
+import { formatDuration } from '../time/duration.js';
 import { uuidv4 } from '../services/ids.js';
 
 // ---------------------------------------------------------------- UI state
@@ -240,6 +242,13 @@ export async function duplicateEntryList(ids) {
   await reload();
   toast(`${created.length} duplicated`, 'success');
   return created;
+}
+
+export async function splitEntryAt(id, atUtcSec) {
+  const res = await splitEntry(id, atUtcSec);
+  await reload();
+  toast(`Entry split — ${formatDuration(res.firstSeconds)} + ${formatDuration(res.secondSeconds)}`, 'success');
+  return res;
 }
 
 export async function bulkEditEntries(ids, action) {

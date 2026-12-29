@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-17T15:43:25.083Z",
+  "generatedAt": "2026-12-29T15:25:38.682Z",
   "generator": "scripts/audit-source.mjs",
   "totals": {
-    "executableLines": 27889,
-    "executableBytes": 909764,
-    "executableFiles": 105,
-    "nonExecutableLines": 6117,
-    "nonExecutableBytes": 274784,
+    "executableLines": 28454,
+    "executableBytes": 933723,
+    "executableFiles": 108,
+    "nonExecutableLines": 6141,
+    "nonExecutableBytes": 275339,
     "nonExecutableFiles": 77
   },
   "plannedShare": {
@@ -20,45 +20,45 @@
   "actual": {
     "svelte": {
       "files": 20,
-      "lines": 3513,
-      "bytes": 135030,
-      "lineShare": 0.126,
-      "byteShare": 0.1484
+      "lines": 3595,
+      "bytes": 138271,
+      "lineShare": 0.1263,
+      "byteShare": 0.1481
     },
     "javascript": {
-      "files": 62,
-      "lines": 20493,
-      "bytes": 656817,
-      "lineShare": 0.7348,
-      "byteShare": 0.722
+      "files": 65,
+      "lines": 20976,
+      "bytes": 677535,
+      "lineShare": 0.7372,
+      "byteShare": 0.7256
     },
     "python": {
       "files": 15,
       "lines": 1773,
       "bytes": 66761,
-      "lineShare": 0.0636,
-      "byteShare": 0.0734
+      "lineShare": 0.0623,
+      "byteShare": 0.0715
     },
     "kotlin": {
       "files": 4,
       "lines": 364,
       "bytes": 13828,
-      "lineShare": 0.0131,
-      "byteShare": 0.0152
+      "lineShare": 0.0128,
+      "byteShare": 0.0148
     },
     "glsl": {
       "files": 2,
       "lines": 81,
       "bytes": 2090,
-      "lineShare": 0.0029,
-      "byteShare": 0.0023
+      "lineShare": 0.0028,
+      "byteShare": 0.0022
     },
     "css": {
       "files": 2,
       "lines": 1665,
       "bytes": 35238,
-      "lineShare": 0.0597,
-      "byteShare": 0.0387
+      "lineShare": 0.0585,
+      "byteShare": 0.0377
     }
   },
   "typeScript": {
@@ -491,7 +491,7 @@
       "path": "services/sync-server/app/__pycache__/__init__.cpython-311.pyc",
       "language": "other",
       "lines": 7,
-      "bytes": 361
+      "bytes": 363
     },
     {
       "path": "services/sync-server/app/__pycache__/main.cpython-311.pyc",
@@ -503,7 +503,7 @@
       "path": "services/sync-server/app/__pycache__/protocol.cpython-311.pyc",
       "language": "other",
       "lines": 74,
-      "bytes": 9567
+      "bytes": 9571
     },
     {
       "path": "services/sync-server/app/__pycache__/storage.cpython-311.pyc",
@@ -616,8 +616,8 @@
     {
       "path": "src/generated/source-audit.json",
       "language": "other",
-      "lines": 1158,
-      "bytes": 25808
+      "lines": 1182,
+      "bytes": 26333
     },
     {
       "path": "src/lib/backup/backup.js",
@@ -700,8 +700,8 @@
     {
       "path": "src/lib/services/entries.js",
       "language": "javascript",
-      "lines": 330,
-      "bytes": 10788
+      "lines": 390,
+      "bytes": 12995
     },
     {
       "path": "src/lib/services/exporter.js",
@@ -760,8 +760,8 @@
     {
       "path": "src/lib/stores/state.svelte.js",
       "language": "javascript",
-      "lines": 356,
-      "bytes": 10551
+      "lines": 365,
+      "bytes": 10865
     },
     {
       "path": "src/lib/sync/backoff.js",
@@ -816,6 +816,12 @@
       "language": "javascript",
       "lines": 96,
       "bytes": 3382
+    },
+    {
+      "path": "src/lib/time/split.js",
+      "language": "javascript",
+      "lines": 95,
+      "bytes": 3617
     },
     {
       "path": "src/lib/workers/aggregation.worker.js",
@@ -898,8 +904,8 @@
     {
       "path": "src/screens/TimesheetScreen.svelte",
       "language": "svelte",
-      "lines": 358,
-      "bytes": 13004
+      "lines": 440,
+      "bytes": 16245
     },
     {
       "path": "svelte.config.js",
@@ -910,8 +916,8 @@
     {
       "path": "tests/e2e/core-flows.spec.js",
       "language": "javascript",
-      "lines": 220,
-      "bytes": 10935
+      "lines": 272,
+      "bytes": 14023
     },
     {
       "path": "tests/e2e/shell-and-safety.spec.js",
@@ -968,6 +974,12 @@
       "bytes": 5662
     },
     {
+      "path": "tests/integration/split-entry.test.js",
+      "language": "javascript",
+      "lines": 153,
+      "bytes": 6361
+    },
+    {
       "path": "tests/integration/transactions.test.js",
       "language": "javascript",
       "lines": 361,
@@ -1022,6 +1034,12 @@
       "bytes": 2236
     },
     {
+      "path": "tests/unit/split.test.js",
+      "language": "javascript",
+      "lines": 114,
+      "bytes": 5131
+    },
+    {
       "path": "tests/unit/sync-protocol.test.js",
       "language": "javascript",
       "lines": 135,
@@ -1055,49 +1073,49 @@
       "path": "tools/time_ledger_core/__pycache__/__init__.cpython-311.pyc",
       "language": "other",
       "lines": 9,
-      "bytes": 561
+      "bytes": 563
     },
     {
       "path": "tools/time_ledger_core/__pycache__/csv_safety.cpython-311.pyc",
       "language": "other",
       "lines": 90,
-      "bytes": 6879
+      "bytes": 6883
     },
     {
       "path": "tools/time_ledger_core/__pycache__/duration.cpython-311.pyc",
       "language": "other",
       "lines": 70,
-      "bytes": 5935
+      "bytes": 5937
     },
     {
       "path": "tools/time_ledger_core/__pycache__/ics.cpython-311.pyc",
       "language": "other",
       "lines": 55,
-      "bytes": 6687
+      "bytes": 6691
     },
     {
       "path": "tools/time_ledger_core/__pycache__/invoice_chain.cpython-311.pyc",
       "language": "other",
       "lines": 84,
-      "bytes": 9304
+      "bytes": 9306
     },
     {
       "path": "tools/time_ledger_core/__pycache__/money.cpython-311.pyc",
       "language": "other",
       "lines": 75,
-      "bytes": 7509
+      "bytes": 7513
     },
     {
       "path": "tools/time_ledger_core/__pycache__/overlap.cpython-311.pyc",
       "language": "other",
       "lines": 84,
-      "bytes": 7945
+      "bytes": 7949
     },
     {
       "path": "tools/time_ledger_core/__pycache__/rounding.cpython-311.pyc",
       "language": "other",
       "lines": 72,
-      "bytes": 6397
+      "bytes": 6399
     },
     {
       "path": "tools/time_ledger_core/csv_safety.py",
